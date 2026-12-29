@@ -8,5 +8,5 @@ export type GalleryItem = { id: PhotoId; seasons: SeasonKey[] };
 
 /** Every non-portrait photo, tagged by season (dogs and forest belong to both). */
 export const gallery: GalleryItem[] = (Object.keys(photos) as PhotoId[])
-  .filter((id) => !id.startsWith("team-") && id !== "cta-summer") // cta-summer is the same photo as hike-1
+  .filter((id) => !id.startsWith("team-"))
   .map((id) => ({ id, seasons: WINTER.test(id) ? ["winter"] : SUMMER.test(id) ? ["summer"] : ["winter", "summer"] }));

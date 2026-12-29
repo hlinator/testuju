@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { sunTimes, AURORA_DARK, BLUE_LIGHT } from "@/lib/sun";
+import { sunTimes, auroraChance } from "@/lib/sun";
 
 const LAT = 66.3906, LON = 23.7286;
 
@@ -24,14 +24,12 @@ describe("sunTimes at Aavasaksa", () => {
   });
 });
 
-describe("darkness for aurora", () => {
-  const dark = (d: string) => 1440 - sunTimes(new Date(d), LAT, LON, AURORA_DARK).daylightMinutes;
-  it("there is none in June and plenty in December", () => {
-    expect(dark("2027-06-15T12:00:00Z")).toBe(0);
-    expect(dark("2026-12-15T12:00:00Z")).toBeGreaterThan(14 * 60);
+describe("auroraChance", () => {
+  it("is low in the bright summer months", () => {
+    expect(auroraChance(new Date("2027-06-15T12:00:00Z"))).toBe("low");
   });
-  it("blue light lasts longer than the sun is up", () => {
-    const d = new Date("2026-12-21T10:00:00Z");
-    expect(sunTimes(d, LAT, LON, BLUE_LIGHT).daylightMinutes).toBeGreaterThan(sunTimes(d, LAT, LON).daylightMinutes);
+  it("is deterministic per date", () => {
+    const d = new Date("2027-01-12T12:00:00Z");
+    expect(auroraChance(d)).toBe(auroraChance(new Date("2027-01-12T20:00:00Z")));
   });
 });

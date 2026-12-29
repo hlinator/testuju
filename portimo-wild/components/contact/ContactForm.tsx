@@ -35,9 +35,9 @@ export function ContactForm() {
 
   if (state === "sent") {
     return (
-      <div role="status" className="rounded-sm bg-bg-2 p-6">
-        <p className="font-semibold tracking-[-0.02em] text-3xl">{t("success", { name: v.name.trim().split(" ")[0] })}</p>
-        <button type="button" onClick={() => (setV({ ...v, message: "" }), setState("idle"))} className="mt-6 link">{t("again")}</button>
+      <div role="status" className="border-l-2 border-gold py-4 pl-6">
+        <p className="font-display text-3xl">{t("success", { name: v.name.trim().split(" ")[0] })}</p>
+        <button type="button" onClick={() => (setV({ ...v, message: "" }), setState("idle"))} className="mt-6 border-b border-snow/30 pb-1 text-[0.7rem] font-semibold tracking-[0.2em] uppercase hover:border-gold hover:text-gold-soft">{t("again")}</button>
       </div>
     );
   }
@@ -46,13 +46,13 @@ export function ContactForm() {
     setV({ ...v, [k]: val });
     if (errors[k as Key]) setErrors({ ...errors, [k]: undefined });
   };
-  const field = "field mt-2";
-  const label = "font-semibold";
-  const err = (k: Key) => errors[k] && <p id={`ce-${k}`} className="mt-2 text-sm text-danger">{errors[k]}</p>;
+  const field = "mt-2 w-full border-b border-snow/25 bg-transparent py-3 text-lg outline-none transition-colors focus:border-gold aria-[invalid=true]:border-red-400";
+  const label = "text-[0.66rem] tracking-[0.24em] text-mist uppercase";
+  const err = (k: Key) => errors[k] && <p id={`ce-${k}`} className="mt-2 text-sm text-red-300">{errors[k]}</p>;
   const aria = (k: Key) => ({ "aria-invalid": !!errors[k], "aria-describedby": errors[k] ? `ce-${k}` : undefined });
 
   return (
-    <form noValidate onSubmit={submit} className="grid gap-x-6 gap-y-6 sm:grid-cols-2">
+    <form noValidate onSubmit={submit} className="grid gap-8 sm:grid-cols-2">
       <div>
         <label htmlFor="c-name" className={label}>{t("name")}</label>
         <input id="c-name" autoComplete="name" value={v.name} onChange={(e) => set("name", e.target.value)} className={field} {...aria("name")} />
@@ -66,19 +66,19 @@ export function ContactForm() {
       <div className="sm:col-span-2">
         <label htmlFor="c-topic" className={label}>{t("topic")}</label>
         <select id="c-topic" value={v.topic} onChange={(e) => set("topic", e.target.value)} className={field}>
-          {(["booking", "private", "other"] as const).map((k) => <option key={k} value={k}>{t(`topics.${k}`)}</option>)}
+          {(["booking", "private", "other"] as const).map((k) => <option key={k} value={k} className="bg-bg">{t(`topics.${k}`)}</option>)}
         </select>
       </div>
       <div className="sm:col-span-2">
         <label htmlFor="c-message" className={label}>{t("message")}</label>
-        <textarea id="c-message" rows={5} value={v.message} onChange={(e) => set("message", e.target.value)} className={`${field} resize-y`} {...aria("message")} />
+        <textarea id="c-message" rows={5} value={v.message} onChange={(e) => set("message", e.target.value)} className={`${field} resize-none`} {...aria("message")} />
         {err("message")}
       </div>
       <div className="flex flex-wrap items-center gap-6 sm:col-span-2">
-        <button type="submit" disabled={state === "sending"} className="btn btn-primary">
+        <button type="submit" disabled={state === "sending"} className="rounded-full bg-gold px-8 py-3.5 text-[0.72rem] font-semibold tracking-[0.22em] text-night uppercase transition-colors hover:bg-gold-soft disabled:opacity-60">
           {state === "sending" ? t("sending") : t("send")}
         </button>
-        <p className="text-sm text-muted">{t("demo")}</p>
+        <p className="text-xs text-mist">{t("demo")}</p>
       </div>
     </form>
   );

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Outdoor-Erlebnisse in Lappland",
-    "description": "Geführte Touren am Aavasaksa in Finnisch-Lappland mit höchstens acht Gästen. Im Winter Polarlichter, Schneeschuhe und Sauna, im Sommer Kanu und Wandern unter der Mitternachtssonne."
+    "description": "Outdoor-Erlebnisse in kleinen Gruppen am Aavasaksa in Finnisch-Lappland — im Winter Polarlichter, Schneeschuhwandern und Sauna, im Sommer Kanutouren und Wanderungen unter der Mitternachtssonne."
   },
   "season": {
     "label": "Jahreszeit",
@@ -9,8 +9,10 @@
     "summer": "Sommer",
     "page": {
       "winter": {
-        "title": "Winter am Berg",
-        "lead": "Es ist dunkel, es ist kalt, und der Schnee ist so trocken, dass er knirscht. Im Dezember zeigt sich die Sonne keine drei Stunden. Der Rest des Tages ist blau, und eine klare Nacht ist manchmal grün.",
+        "eyebrow": "Dezember – März",
+        "title": "Winter",
+        "script": "in Blau und Silber",
+        "lead": "Kurze blaue Tage, lange Sternennächte und Schnee, so trocken, dass er knirscht. Der Winter am Aavasaksa ist still, kalt und überraschend hell — wenn das Polarlicht kommt, leuchtet der ganze Wald grün.",
         "facts": [
           {
             "k": "−12 °C",
@@ -32,18 +34,17 @@
         "bring": [
           "Funktionsunterwäsche aus Wolle",
           "Fleece- oder Daunen-Zwischenschicht",
-          "Winddichte Außenschicht (Overalls leihen wir Ihnen)",
+          "Winddichte Außenschicht — Overalls leihen wir Ihnen",
           "Warme Mütze, Schlauchschal, Fäustlinge",
           "Dicke Wollsocken",
           "Lippenpflege und reichhaltige Creme"
-        ],
-        "months": "November bis April",
-        "activities": "Touren im Winter",
-        "book": "Wintertour buchen"
+        ]
       },
       "summer": {
-        "title": "Sommer am Fluss",
-        "lead": "Vom 8. Juni bis Anfang Juli geht die Sonne gar nicht unter. Sie können nach dem Abendessen paddeln, um Mitternacht wandern und im August Moltebeeren pflücken. Das Schlafen vergisst man leicht. Das geht den meisten so.",
+        "eyebrow": "Juni – September",
+        "title": "Sommer",
+        "script": "unter einer Sonne, die bleibt",
+        "lead": "Von Anfang Juni bis Mitte Juli geht die Sonne einfach nicht unter. Der Fluss ist hoch und klar, die Moore voller Moltebeeren, und die Abende enden nie.",
         "facts": [
           {
             "k": "+18 °C",
@@ -69,14 +70,12 @@
           "Mückenschutz (wir haben Reserve)",
           "Badesachen",
           "Sonnenbrille und Schlafmaske"
-        ],
-        "months": "Juni bis September",
-        "activities": "Touren im Sommer",
-        "book": "Sommertour buchen"
+        ]
       }
     },
+    "activities": "Erlebnisse dieser Saison",
     "bringTitle": "Was Sie einpacken sollten",
-    "faqTitle": "Das werden wir immer gefragt"
+    "faqTitle": "Fragen zur Saison"
   },
   "nav": {
     "main": "Hauptmenü",
@@ -87,92 +86,164 @@
     "gallery": "Galerie",
     "faq": "FAQ",
     "contact": "Kontakt",
-    "book": "Tour buchen",
+    "book": "Abenteuer buchen",
     "menu": "Menü",
     "close": "Menü schließen",
     "language": "Sprache",
     "home": "Startseite"
   },
   "footer": {
-    "lead": "Geführte Touren am Aavasaksa und auf dem Tornio. Höchstens acht Gäste, das ganze Jahr.",
+    "lead": "Outdoor-Abenteuer in kleinen Gruppen am Ufer des Tornio – im Schnee und unter der Mitternachtssonne.",
     "explore": "Entdecken",
     "visit": "Besuchen Sie uns",
+    "follow": "Folgen",
+    "partners": "Unsere Partner",
     "credits": "Bildnachweise",
-    "terms": "Buchung und Stornierung",
-    "project": "Teil von {parent}",
-    "whatsapp": "Schreiben Sie uns auf WhatsApp"
+    "privacy": "Datenschutz",
+    "terms": "Buchungsbedingungen",
+    "project": "Ein Projekt von {parent}",
+    "whatsapp": "Schreiben Sie uns auf WhatsApp",
+    "season": "Ganzjährig geöffnet · Di–Sa 9:00–18:00"
   },
   "hero": {
+    "eyebrow": "Aavasaksa · Lappland · Finnland",
     "winter": {
-      "title": "Es wird früh dunkel.",
-      "lead": "Schneeschuhe, Polarlichter und Sauna am Aavasaksa in Finnisch-Lappland. Höchstens acht Gäste und ein Guide, der hier zu Hause ist.",
-      "second": "Wir gehen trotzdem raus."
+      "title": "Entdecken Sie Lappland.",
+      "script": "auf Ihre Art.",
+      "lead": "Schneeschuhpfade, Polarlichter und Abende am Feuer in kleinen Gruppen — am Ufer des Tornio."
     },
     "summer": {
-      "title": "Die Sonne bleibt wach.",
-      "lead": "Kanus, Lagerfeuer und Wanderungen um Mitternacht am Aavasaksa in Finnisch-Lappland. Höchstens acht Gäste und ein Guide, der hier zu Hause ist.",
-      "second": "Wir auch."
+      "title": "Erleben Sie die Mitternachtssonne.",
+      "script": "endlose Tage.",
+      "lead": "Kanus, Lagerfeuer und Wanderungen unter einer Sonne, die nie untergeht — am Ufer des Tornio."
     },
-    "discover": "Touren ansehen",
-    "book": "Tour buchen"
+    "discover": "Erlebnisse entdecken",
+    "book": "Buchen",
+    "scroll": "Scrollen"
   },
   "home": {
-    "activities": {
-      "winter": "Was wir im Winter machen",
-      "summer": "Was wir im Sommer machen",
-      "all": "Alle dreizehn Touren"
+    "intro": {
+      "eyebrow": "Wer wir sind",
+      "text": "Wir sind ein kleines Team aus dem Tornio-Tal. Wir nehmen Sie in kleinen Gruppen mit — nie mehr als acht Personen — in die Wälder, an die Flüsse und auf die Hügel, zwischen denen wir aufgewachsen sind. Keine Warteschlangen, keine Eile. Nur Schnee, der unter den Füßen knirscht, ein Feuer, das nach Birke duftet, und ein Himmel, der tut, was er will.",
+      "sign": "Wir sehen uns am Feuer",
+      "signName": "Ihr Portimo-Wild-Team"
     },
-    "light": {
-      "title": "Erst das Licht wählen, dann die Tour.",
-      "lead": "Das ist ein ganzes Jahr am Aavasaksa, von Mitternacht bis Mitternacht. Im Dezember steht die Sonne keine drei Stunden am Himmel. Im Juni geht sie nicht unter.",
+    "seasons": {
+      "eyebrow": "Zwei Jahreszeiten, ein Ort",
+      "title": "Lappland verwandelt sich zweimal im Jahr.",
       "winter": {
-        "months": "November bis April",
-        "text": "Der Fluss friert zur Straße. Wir überqueren ihn mit dem Tretschlitten, angeln durch ihn hindurch und baden in einem Loch im Eis.",
-        "link": "Alle Wintertouren"
+        "name": "Winter",
+        "pitch": "Blaue Tage, Polarlichtnächte und Schnee bis zu den Knien.",
+        "link": "Den Winter entdecken",
+        "months": "November – April",
+        "facts": {
+          "light": {
+            "label": "Tageslicht im Dezember",
+            "value": "≈ 3 Std."
+          },
+          "temp": {
+            "label": "Typischer Tag",
+            "value": "−5 bis −25 °C"
+          },
+          "snow": {
+            "label": "Schneedecke",
+            "value": "6 Monate"
+          }
+        }
       },
       "summer": {
-        "months": "Juni bis September",
-        "text": "Derselbe Fluss, jetzt in Bewegung. Wir paddeln auf ihm, essen an seinem Ufer und pflücken Beeren im Wald dahinter.",
-        "link": "Alle Sommertouren"
+        "name": "Sommer",
+        "pitch": "Nächte ohne Dunkelheit, ein wilder Fluss und überall Beeren.",
+        "link": "Den Sommer entdecken",
+        "months": "Juni – September",
+        "facts": {
+          "light": {
+            "label": "Tageslicht im Juni",
+            "value": "24 Std."
+          },
+          "temp": {
+            "label": "Typischer Tag",
+            "value": "+12 bis +25 °C"
+          },
+          "snow": {
+            "label": "Mitternachtssonne am Aavasaksa",
+            "value": "≈ 1 Monat"
+          }
+        }
+      },
+      "lead": "Derselbe Fluss, dieselben Hügel — zwei völlig verschiedene Welten. Ein halbes Jahr friert der Tornio zu einer weißen Straße unter dem Polarlicht, das andere halbe Jahr fließt er golden unter einer Sonne, die kaum untergeht.",
+      "seam": "Derselbe Fluss",
+      "tripsLabel": "Unsere Klassiker"
+    },
+    "rail": {
+      "eyebrow": "Diese Saison",
+      "title": "Wählen Sie Ihr Abenteuer",
+      "all": "Alle Erlebnisse",
+      "from": "ab",
+      "minutes": "{h} Std.",
+      "hoursMin": "{h} Std. {m} Min."
+    },
+    "interlude": {
+      "winter": "Bei −20 °C ist der Wald am stillsten.",
+      "summer": "Um Mitternacht wird der Fluss zu Gold."
+    },
+    "why": {
+      "eyebrow": "Warum mit uns",
+      "items": {
+        "guided": "Einheimische Guides",
+        "small": "Max. 8 pro Gruppe",
+        "dogs": "Hunde willkommen",
+        "allyear": "Das ganze Jahr",
+        "authentic": "Echtes Lappland",
+        "eco": "Keine Spuren hinterlassen"
       }
     },
-    "company": {
-      "title": "Kleine Gruppen, damit man den Wald hört.",
-      "text": "Wir sind zwischen diesen Hügeln aufgewachsen und leben noch immer hier. Wir wissen, welche Bucht zuerst zufriert, wo der Himmel aufreißt und wann es Zeit ist, zum Kaffee umzukehren.",
-      "facts": [
-        "Höchstens acht Gäste pro Guide",
-        "Overalls, Stiefel und Fäustlinge leihen wir im Winter aus",
-        "Kostenlose Stornierung bis 48 Stunden vorher",
-        "Unsere Guides sprechen Deutsch, Englisch und Finnisch"
-      ],
-      "more": "Unsere Guides"
-    },
     "place": {
-      "title": "Der Aavasaksa und der Tornio",
-      "text": "Der Berg ist 242 Meter hoch, was hier als hoch gilt. Seit dem 17. Jahrhundert steigen Menschen hinauf, um die Mitternachtssonne zu sehen, und Wissenschaftler vermaßen vom Gipfel aus die Form der Erde. Der Polarkreis liegt 19 km nördlich. Schweden liegt am anderen Ufer.",
+      "eyebrow": "Der Ort",
+      "title": "Aavasaksa & der Fluss Tornio",
+      "text": "Der Aavasaksa erhebt sich 242 Meter über dem breitesten wilden Fluss Europas. Seit dem 17. Jahrhundert steigen Reisende hinauf, um die Mitternachtssonne zu sehen, und Wissenschaftler vermaßen von seinem Gipfel aus die Form der Erde — heute Teil des UNESCO-Struve-Bogens. Am anderen Ufer liegt Schweden.",
+      "facts": {
+        "arc": "UNESCO-Struve-Bogen",
+        "circle": "15 km bis zum Polarkreis",
+        "border": "Grenzfluss zu Schweden"
+      },
+      "hill": "Aavasaksa-Hügel · 242 m",
       "openMap": "In Google Maps öffnen"
     },
     "reviews": {
-      "title": "Was Gäste sagen",
-      "sample": "Beispielzitate, bis die Bewertungen der ersten Saison da sind.",
-      "quote": "„{text}“"
+      "eyebrow": "Das sagen unsere Gäste",
+      "title": "Kleine Gruppen, große Erinnerungen."
     },
     "faq": {
-      "title": "Bevor Sie packen",
+      "eyebrow": "Gut zu wissen",
+      "title": "Fragen vor Ihrer Reise",
       "more": "Alle Fragen"
     },
     "cta": {
-      "title": "Suchen Sie sich einen Tag aus. Den Kaffee bringen wir.",
-      "book": "Tour buchen",
-      "contact": "Fragen Sie uns"
+      "script": "Lassen Sie uns gemeinsam unvergessliche Erinnerungen schaffen",
+      "book": "Abenteuer buchen",
+      "contact": "Fragen Sie uns alles"
+    }
+  },
+  "sky": {
+    "title": "Gerade in Aavasaksa",
+    "daylight": "Tageslicht heute",
+    "polarDay": "Die Sonne geht nicht unter",
+    "polarNight": "Polarnacht",
+    "aurora": "Polarlicht-Chance heute",
+    "chance": {
+      "low": "Gering",
+      "moderate": "Mittel",
+      "high": "Hoch"
     }
   },
   "activities": {
     "meta": {
       "title": "Erlebnisse",
-      "description": "Dreizehn geführte Touren in Lappland mit höchstens acht Gästen, von Schneeschuhen und Polarlicht bis Kanu und Holzsauna."
+      "description": "Outdoor-Erlebnisse in kleinen Gruppen in Lappland — Winter und Sommer, vom Schneeschuhwandern und Polarlicht bis zur Kanutour und Wildnissauna."
     },
-    "title": "Dreizehn Arten, draußen zu sein",
+    "eyebrow": "Alle Erlebnisse",
+    "title": "Dreizehn Wege, draußen zu sein.",
     "lead": "Jedes Erlebnis ist geführt, in Gruppen von höchstens acht Personen, und startet keine Viertelstunde vom Aavasaksa entfernt.",
     "filters": {
       "label": "Erlebnisse filtern",
@@ -211,24 +282,24 @@
     "bring": "Bitte mitbringen",
     "itinerary": "So läuft es ab",
     "meeting": "Treffpunkt",
-    "related": "Ähnliche Touren",
+    "related": "Das könnte Ihnen auch gefallen",
     "book": "Buchen",
-    "bookThis": "Diese Tour buchen",
+    "bookThis": "Dieses Erlebnis buchen",
     "perPerson": "pro Erwachsenem",
+    "view": "Erlebnis ansehen",
     "dogFriendly": "Hunde willkommen",
     "seasons": {
       "winter": "Winter",
       "summer": "Sommer"
-    },
-    "allYear": "Ganzjährig",
-    "cancelNote": "Kostenlose Stornierung bis 48 Stunden vor Beginn."
+    }
   },
   "book": {
     "meta": {
-      "title": "Tour buchen",
-      "description": "Tour, Tag und Gruppe wählen. Das dauert etwa eine Minute."
+      "title": "Erlebnis buchen",
+      "description": "Erlebnis, Datum und Gruppe wählen — in einer Minute bestätigt."
     },
-    "title": "Tour buchen",
+    "eyebrow": "Buchung",
+    "title": "Planen Sie Ihren Tag draußen.",
     "steps": {
       "1": "Erlebnis",
       "2": "Datum & Uhrzeit",
@@ -240,12 +311,13 @@
     "back": "Zurück",
     "next": "Weiter",
     "errors": {
-      "unknown-activity": "Diese Tour haben wir nicht gefunden. Bitte wählen Sie unten eine aus.",
-      "invalid-date": "Dieser Tag oder diese Uhrzeit ist nicht mehr frei. Bitte wählen Sie eine andere.",
+      "unknown-activity": "Dieses Erlebnis haben wir nicht gefunden — bitte wählen Sie unten eines aus.",
+      "invalid-date": "Dieses Datum oder diese Uhrzeit ist nicht mehr verfügbar — bitte wählen Sie eine andere.",
       "invalid-guests": "Bitte prüfen Sie die Teilnehmerzahl für dieses Erlebnis."
     },
     "activity": {
-      "title": "Welches Erlebnis?"
+      "title": "Welches Erlebnis?",
+      "choose": "Auswählen"
     },
     "date": {
       "title": "Tag wählen",
@@ -253,7 +325,7 @@
       "next": "Nächster Monat",
       "available": "Verfügbar",
       "unavailable": "Nicht verfügbar",
-      "none": "In diesem Monat ist nichts frei. Versuchen Sie den nächsten.",
+      "none": "In diesem Monat keine Termine — versuchen Sie den nächsten.",
       "times": "Startzeit",
       "spots": "{n, plural, =0 {Ausgebucht} one {Noch # Platz} other {Noch # Plätze}}",
       "pickDay": "Wählen Sie einen Tag, um die Startzeiten zu sehen."
@@ -310,18 +382,19 @@
       "total": "Gesamt",
       "policy": "Kostenlose Stornierung bis 48 Std. vor Beginn.",
       "confirm": "Buchung bestätigen",
-      "demo": "Das ist eine Demo. Es wird nichts gebucht und nichts abgebucht."
+      "demo": "Demo — es wird keine Zahlung erhoben.",
+      "edit": "Ändern"
     },
     "confirmed": {
+      "eyebrow": "Buchung bestätigt",
       "title": "Wir sehen uns draußen.",
+      "script": "Kiitos!",
       "ref": "Buchungsnummer",
       "ics": "Zum Kalender hinzufügen",
       "home": "Zur Startseite",
       "sent": "Eine Bestätigung würde an {email} gesendet.",
       "missing": "Diese Buchung konnten wir nicht lesen.",
-      "start": "Neue Buchung starten",
-      "pageTitle": "Buchung bestätigt",
-      "lead": "Vielen Dank. Schlafen Sie gut, frühstücken Sie, und den Rest übernehmen wir."
+      "start": "Neue Buchung starten"
     }
   },
   "about": {
@@ -329,13 +402,15 @@
       "title": "Über uns",
       "description": "Ein kleines Team einheimischer Guides aus dem Tornio-Tal, Teil der Santa-Claus-Station-Familie."
     },
-    "title": "Wir leben hier. Kommen Sie vorbei.",
+    "eyebrow": "Über uns",
+    "title": "Einheimische, keine Tourfabrik.",
+    "script": "seit dem ersten Schnee",
     "story": [
       "Portimo Wild ist aus der Santa Claus Station auf dem Aavasaksa entstanden. Jahrelang stellten unsere Gäste dieselbe Frage: Wie ist es hier oben, wenn es keine Rentierschlitten und keine Weihnachtslichter gibt?",
-      "Also fingen wir an, sie mitzunehmen: im Januar auf Schneeschuhen, im Juli im Kanu, im August beim Moltebeerenpflücken. Erst ein paar Freunde, dann Familien, dann Menschen, die jedes Jahr wiederkamen. 2026 wurde daraus ein eigenes kleines Unternehmen, mit demselben Hügel als Zuhause."
+      "Also fingen wir an, sie mitzunehmen — im Januar auf Schneeschuhen, im Juli im Kanu, im August beim Moltebeerenpflücken. Erst ein paar Freunde, dann Familien, dann Menschen, die jedes Jahr wiederkamen. 2026 wurde daraus ein eigenes kleines Unternehmen — mit demselben Hügel als Zuhause."
     ],
     "teamTitle": "Ihre Guides",
-    "valuesTitle": "So arbeiten wir",
+    "valuesTitle": "Wofür wir stehen",
     "values": [
       {
         "k": "Kleine Gruppen",
@@ -355,17 +430,15 @@
       }
     ],
     "placeTitle": "Der Hügel, den wir Zuhause nennen",
-    "placeText": "Der Aavasaksa ist eine der Nationallandschaften Finnlands, ein 242 Meter hoher Berg über einem der letzten großen Flüsse Europas ohne Staudamm. Sein Gipfel gehört zum UNESCO-Struve-Bogen, und der Polarkreis liegt 19 km nördlich.",
-    "lead": "Portimo Wild, das sind ein paar Guides aus dem Tornio-Tal, die ohnehin draußen wären.",
-    "storyTitle": "Wie es anfing",
-    "cta": "Touren ansehen"
+    "placeText": "Der Aavasaksa ist eine der Nationallandschaften Finnlands: ein 242 Meter hoher Hügel über dem breitesten wilden Fluss Europas, am anderen Ufer liegt Schweden. Sein Gipfel ist ein Messpunkt des UNESCO-Struve-Bogens, und der Polarkreis liegt nur 15 km weiter nördlich."
   },
   "gallery": {
     "meta": {
       "title": "Galerie",
       "description": "Winter- und Sommermomente vom Aavasaksa und aus dem Tornio-Tal."
     },
-    "title": "Zwölf Monate, ein Tal",
+    "eyebrow": "Galerie",
+    "title": "Zwölf Monate, ein Tal.",
     "filter": "Anzeigen",
     "all": "Alle",
     "close": "Schließen",
@@ -380,10 +453,11 @@
       "title": "Häufige Fragen",
       "description": "Alles zu Buchung, Kleidung, Hunden, Kindern, Anreise und dem Wetter in Lappland."
     },
-    "title": "Fragen und Antworten",
+    "eyebrow": "Gut zu wissen",
+    "title": "Fragen vor Ihrer Reise.",
     "search": "Fragen durchsuchen",
     "placeholder": "Versuchen Sie „Hund“, „Kälte“ oder „Storno“",
-    "none": "Zu „{q}“ gibt es noch nichts. Schreiben Sie uns, wir antworten innerhalb eines Tages.",
+    "none": "Keine Fragen zu „{q}“. Schreiben Sie uns — wir antworten innerhalb eines Tages.",
     "groups": {
       "booking": "Buchung & Stornierung",
       "gear": "Kleidung & Ausrüstung",
@@ -396,10 +470,11 @@
   "contact": {
     "meta": {
       "title": "Kontakt",
-      "description": "Schreiben Sie uns, rufen Sie an oder kommen Sie vorbei. Aavasaksa, Ylitornio, Finnisch-Lappland."
+      "description": "Schreiben Sie uns, rufen Sie an oder kommen Sie vorbei — Aavasaksa, Ylitornio, Finnisch-Lappland."
     },
-    "title": "Schreiben, anrufen, vorbeikommen",
-    "lead": "Fragen, private Gruppen, ausgefallene Wünsche. Wir beantworten jede Nachricht innerhalb eines Tages.",
+    "eyebrow": "Kontakt",
+    "title": "Sagen Sie Hallo.",
+    "lead": "Fragen, private Gruppen, besondere Wünsche — wir beantworten jede Nachricht innerhalb eines Tages.",
     "form": {
       "name": "Name",
       "email": "E-Mail",
@@ -419,7 +494,7 @@
         "email": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
         "message": "Bitte schreiben Sie wenigstens ein paar Worte."
       },
-      "demo": "Das ist ein Demo-Formular. Es wird nichts gesendet."
+      "demo": "Demo-Formular — es wird nichts gesendet."
     },
     "details": "So erreichen Sie uns",
     "phone": "Telefon",
@@ -442,53 +517,35 @@
       },
       {
         "from": "Kein Auto?",
-        "how": "Wir holen Sie ab. Buchen Sie einen privaten Transfer dazu."
+        "how": "Wir holen Sie ab — buchen Sie einfach einen privaten Transfer dazu"
       }
     ],
     "map": {
       "title": "Karte: Aavasaksa, Ylitornio",
       "show": "Karte anzeigen",
-      "note": "Die Karte kommt von Google. Dabei können Cookies gesetzt werden.",
+      "note": "Lädt Google Maps — Google kann Cookies setzen.",
       "directions": "Route planen",
       "open": "In Google Maps öffnen"
-    },
-    "hoursLabel": "Erreichbar"
+    }
   },
   "credits": {
     "meta": {
       "title": "Bildnachweise"
     },
+    "eyebrow": "Nachweise",
     "title": "Bildnachweise",
-    "lead": "Alle Fotos stammen von Unsplash und werden unter dessen Lizenz verwendet. Danke an die Fotografinnen und Fotografen."
+    "lead": "Alle Fotos stammen von Unsplash und werden unter der Unsplash-Lizenz verwendet. Danke an die Fotografinnen und Fotografen."
   },
   "notFound": {
-    "title": "Sie sind vom Weg abgekommen",
-    "text": "Hier gibt es keine Seite. Oder doch, und sie liegt unter dem Schnee.",
+    "title": "Sie sind vom Weg abgekommen.",
+    "text": "Diese Seite gibt es nicht — oder der Schnee hat sie zugedeckt. Wir bringen Sie zurück.",
     "home": "Zurück zum Start",
     "activities": "Erlebnisse ansehen"
   },
   "error": {
-    "title": "Etwas ist kaputtgegangen",
-    "text": "Die Seite wurde nicht richtig geladen. Versuchen Sie es erneut oder gehen Sie zurück zur Startseite.",
+    "title": "Auf dem Weg ist etwas schiefgelaufen.",
+    "text": "Auf dieser Seite ist ein unerwarteter Fehler aufgetreten. Versuchen Sie es erneut oder kehren Sie zum Start zurück.",
     "retry": "Erneut versuchen",
     "home": "Zur Startseite"
-  },
-  "light": {
-    "now": "Am Aavasaksa jetzt",
-    "daylight": "Tageslicht",
-    "dark": "Dunkel genug für Polarlicht",
-    "noDark": "Heute nicht, zu hell",
-    "allDay": "24 Stunden",
-    "sunUp": "Sonne am Himmel",
-    "neverSets": "Geht nicht unter",
-    "slider": "Tag des Jahres",
-    "hint": "Ziehen Sie über das Diagramm, um einen Tag zu wählen.",
-    "table": "Tageslicht am Aavasaksa jeweils am 21. des Monats",
-    "legend": {
-      "sun": "Sonne am Himmel",
-      "blue": "Blaues Licht",
-      "dark": "Dunkel"
-    },
-    "daylightToday": "Tageslicht heute"
   }
 }

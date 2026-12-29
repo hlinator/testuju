@@ -21,7 +21,7 @@ export function pageMetadata(opts: { locale: Locale; path: string; title?: strin
       siteName: brandName,
       locale,
       url: localizedUrl(locale, path),
-      title: title ? `${title} | ${brandName}` : brandName,
+      title: title ? `${title} · ${brandName}` : brandName,
       description,
       ...(opts.image ? { images: [{ url: opts.image, width: 1200, height: 630 }] } : {}),
     },

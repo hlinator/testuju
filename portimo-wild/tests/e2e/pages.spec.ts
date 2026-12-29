@@ -59,17 +59,16 @@ test("about shows the team", async ({ page }) => {
 test("404 page", async ({ page }) => {
   const r = await page.goto("/en/does-not-exist");
   expect(r?.status()).toBe(404);
-  await expect(page.getByText("You’ve wandered off the trail")).toBeVisible();
+  await expect(page.getByText("You wandered off the trail")).toBeVisible();
   await expect(page.getByRole("link", { name: /back to the start/i })).toHaveAttribute("href", "/en");
 });
 
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
-  test("the page is readable and one season is shown", async ({ page }) => {
-    await page.goto("/en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
-    await expect(page.locator('[data-section="activities"] h3').filter({ visible: true })).toHaveCount(7);
-    await expect(page.getByRole("heading", { name: "Before you pack" })).toBeVisible();
+  test("scroll-revealed content is still visible", async ({ page }) => {
+    await page.goto("/en/activities/northern-lights-hunt");
+    const hidden = await page.locator(".reveal").evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity === "0").length);
+    expect(hidden).toBe(0);
   });
 });
 

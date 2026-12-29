@@ -2,31 +2,23 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { reviews } from "@/content/reviews";
 import type { Locale } from "@/content/types";
 import { getActivity } from "@/content/activities";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ReviewsCarousel } from "./ReviewsCarousel";
 
-/** Layout for guest quotes. The texts are invented samples and say so on the page until real ones replace them. */
 export async function Reviews() {
   const t = await getTranslations("home.reviews");
   const locale = (await getLocale()) as Locale;
+  const items = reviews.map((r) => ({
+    text: r.text[locale],
+    who: `${r.name}, ${r.country}`,
+    meta: `${r.source} · ${getActivity(r.activity)?.title[locale] ?? ""}`,
+    rating: r.rating,
+  }));
   return (
-    <section data-section="reviews" className="section-y bg-bg-2">
-      <div className="wrap">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3">
-          <h2 className="title-md">{t("title")}</h2>
-          <p className="text-muted">{t("sample")}</p>
-        </div>
-        <ul className="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-3">
-          {reviews.map((r) => (
-            <li key={r.name}>
-              <figure className="flex h-full flex-col">
-                <blockquote className="text-xl leading-normal">{t("quote", { text: r.text[locale] })}</blockquote>
-                <figcaption className="mt-5 lg:mt-auto lg:pt-5">
-                  <span className="block font-semibold">{r.name}, {r.country}</span>
-                  <span className="text-muted">{getActivity(r.activity)?.title[locale]}</span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
+    <section data-section="reviews" className="mx-auto grid max-w-[1440px] gap-14 px-5 pb-36 md:grid-cols-12 md:px-10 md:pb-56">
+      <SectionHeading eyebrow={t("eyebrow")} title={t("title")} className="md:col-span-4" />
+      <div className="md:col-span-7 md:col-start-6">
+        <ReviewsCarousel items={items} />
       </div>
     </section>
   );

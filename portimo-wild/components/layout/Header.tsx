@@ -41,21 +41,20 @@ export function Header() {
     };
   }, []);
 
-  // Transparent over a hero photo, solid everywhere else.
-  const overPhoto = !solid && (pathname === "/" || pathname === "/winter" || pathname === "/summer");
-
   return (
     <header
       data-solid={solid || undefined}
       style={{ viewTransitionName: "site-header" }}
-      className={`fixed inset-x-0 top-0 z-50 transition-[translate,background-color] duration-300 ease-[var(--ease-out)] ${hidden ? "-translate-y-full focus-within:translate-y-0" : ""} ${overPhoto ? "on-photo" : "bg-bg text-ink"}`}
+      className={`fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-[var(--ease-out)] ${
+        hidden ? "-translate-y-full" : ""
+      } ${solid ? "border-b border-snow/8 bg-bg/92" : "border-b border-transparent"}`}
     >
-      <div className="wrap flex h-[4.5rem] items-center justify-between gap-3 sm:gap-6">
+      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-5 md:px-10">
         <Link href="/" aria-label={t("home")} className="shrink-0">
-          <Logo />
+          <Logo variant="compact" />
         </Link>
-        <nav aria-label={t("main")} className="hidden xl:block">
-          <ul className="flex items-center gap-7">
+        <nav aria-label={t("main")} className="hidden lg:block">
+          <ul className="flex items-center gap-8">
             {NAV_ITEMS.map((n) => {
               const active = pathname === n.href || pathname.startsWith(`${n.href}/`);
               return (
@@ -63,22 +62,25 @@ export function Header() {
                   <Link
                     href={n.href}
                     aria-current={active ? "page" : undefined}
-                    className="py-2 decoration-2 underline-offset-8 hover:underline aria-[current=page]:underline"
+                    className="group relative py-2 text-[0.72rem] font-medium tracking-[0.22em] text-snow/85 uppercase transition-colors hover:text-snow aria-[current=page]:text-gold-soft"
                   >
                     {t(n.key)}
+                    <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-gold transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-x-100 group-aria-[current=page]:scale-x-100" />
                   </Link>
                 </li>
               );
             })}
           </ul>
         </nav>
-        <div className="flex items-center gap-2 sm:gap-5">
-          <SeasonSwitch />
+        <div className="flex items-center gap-4 md:gap-5">
+          <div className="hidden sm:block">
+            <SeasonSwitch />
+          </div>
           <Suspense fallback={null}>
-            <LocaleSwitch className="hidden md:block" />
+            <LocaleSwitch className="hidden sm:block" />
           </Suspense>
           <div className="hidden md:block">
-            <Button href="/book" variant="primary" className="min-h-11! py-2!">{t("book")}</Button>
+            <Button href="/book">{t("book")}</Button>
           </div>
           <MobileMenu />
         </div>

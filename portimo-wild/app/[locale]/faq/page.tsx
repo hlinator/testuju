@@ -18,8 +18,8 @@ export default async function FaqPage({ params }: PageProps<"/[locale]/faq">) {
   const t = await getTranslations("faq");
   return (
     <main>
-      <PageHeader title={t("title")} />
-      <section className="wrap pb-[clamp(4rem,8vw,7.5rem)]">
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")} />
+      <section className="mx-auto max-w-[1440px] px-5 pb-40 md:px-10">
         <FaqSearch items={faq} groups={FAQ_GROUPS} locale={locale as Locale} />
       </section>
     </main>

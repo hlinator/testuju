@@ -17,9 +17,9 @@ export default async function BookPage({ params }: PageProps<"/[locale]/book">) 
   setRequestLocale(locale);
   const t = await getTranslations("book");
   return (
-    <main data-no-chat>
-      <PageHeader title={t("title")} />
-      <div className="wrap pb-[clamp(4rem,8vw,7.5rem)]">
+    <main>
+      <PageHeader compact eyebrow={t("eyebrow")} title={t("title")} />
+      <div className="mx-auto max-w-[1440px] px-5 pb-40 md:px-10">
         <Suspense fallback={<div className="min-h-[60vh]" aria-busy />}>
           <BookingFlow />
         </Suspense>

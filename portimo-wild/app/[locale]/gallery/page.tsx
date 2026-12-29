@@ -19,8 +19,8 @@ export default async function GalleryPage({ params }: PageProps<"/[locale]/galle
   const t = await getTranslations("gallery");
   return (
     <main>
-      <PageHeader title={t("title")} />
-      <section className="wrap pb-[clamp(4rem,8vw,7.5rem)]">
+      <PageHeader eyebrow={t("eyebrow")} title={t("title")} />
+      <section className="mx-auto max-w-[1440px] px-5 pb-40 md:px-10">
         <Gallery locale={locale as Locale} items={gallery.map((g) => ({ photo: photo(g.id), seasons: g.seasons }))} />
       </section>
     </main>
