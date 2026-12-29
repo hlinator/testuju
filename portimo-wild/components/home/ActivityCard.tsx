@@ -11,7 +11,7 @@ export function ActivityCard({ a, locale, fromLabel }: { a: Activity; locale: Lo
   const img = photo(a.images[0]);
   return (
     <Link href={`/activities/${a.slug}`} className="group block">
-      <div className="relative aspect-[3/4] overflow-hidden rounded-[4px]">
+      <div className="relative aspect-[3/4] lg:aspect-[4/5] overflow-hidden rounded-[4px]">
         <ViewTransition name={`activity-${a.slug}`} share="morph" default="none">
           <Image
             src={img.src}
@@ -28,8 +28,9 @@ export function ActivityCard({ a, locale, fromLabel }: { a: Activity; locale: Lo
         </div>
       </div>
       <h3 className="font-display mt-5 text-2xl leading-tight transition-colors group-hover:text-gold-soft">{a.title[locale]}</h3>
-      <p className="mt-2 text-sm text-mist">
-        {formatDuration(a.durationMin, locale)} · {fromLabel} {formatPrice(a.price.adult, locale)}
+      <p className="mt-2 text-[0.95rem] leading-snug text-mist">{a.short[locale]}</p>
+      <p className="mt-3 text-sm text-snow/85">
+        {formatDuration(a.durationMin, locale)}, {fromLabel} {formatPrice(a.price.adult, locale)}
       </p>
     </Link>
   );

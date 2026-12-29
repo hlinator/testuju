@@ -161,9 +161,9 @@ export const activityBases: ActivityBase[] = [
       { time: "3:00", text: "Back at the car park" },
     ],
   }),
-  base("tornio-river-canoeing", ["summer"], "canoe", 240, "moderate", 99, { minAge: 12, meeting: RIVERSIDE, family: false, start: ["10:00", "15:00"], images: ["canoe-1", "canoe-2", "canoe-3"] }, {
+  base("tornio-river-canoeing", ["summer"], "canoe", 240, "moderate", 99, { minAge: 12, meeting: RIVERSIDE, family: false, start: ["10:00", "15:00"], images: ["canoe-1", "canoe-2", "river-aerial"] }, {
     title: "Tornio River Canoeing",
-    short: "Paddle Europe's longest free-flowing river, with Finland on one bank and Sweden on the other.",
+    short: "Paddle one of Europe's last great free-flowing rivers, with Finland on one bank and Sweden on the other.",
     long: [
       "The Tornio is wild, wide and completely undammed. We paddle Canadian canoes downstream along gentle stretches, with short, playful rapids for those who want them and calm water for those who don't.",
       "We stop on a sandy island for a campfire lunch — technically you'll have crossed the border by then — and swim if the weather allows.",
@@ -178,7 +178,7 @@ export const activityBases: ActivityBase[] = [
       { time: "4:00", text: "Pick-up and return" },
     ],
   }),
-  base("river-fishing", ["summer"], "hook", 240, "moderate", 119, { minAge: 12, meeting: RIVERSIDE, family: false, start: ["06:00", "18:00"], images: ["fishing-1", "fishing-2", "river-aerial"] }, {
+  base("river-fishing", ["summer"], "hook", 240, "moderate", 119, { minAge: 12, meeting: RIVERSIDE, family: false, start: ["06:00", "18:00"], images: ["fishing-1", "fishing-2", "season-summer"] }, {
     title: "River Fishing: Salmon & Grayling",
     short: "Cast for grayling and wild Baltic salmon on the Tornio with a guide who knows every pool.",
     long: [
@@ -246,7 +246,7 @@ export const activityBases: ActivityBase[] = [
     ],
   }),
   // ---------------- ALL YEAR ----------------
-  base("dog-friendly-walk", ["winter", "summer"], "paw", 120, "easy", 49, { dog: true, start: ["10:00", "15:00"], images: ["dog-1", "dog-3", "dog-2"] }, {
+  base("dog-friendly-walk", ["winter", "summer"], "paw", 120, "easy", 49, { dog: true, start: ["10:00", "15:00"], images: ["dog-3", "dog-1", "dog-2"] }, {
     title: "Dog-Friendly Guided Walk",
     short: "Bring your own dog on a relaxed guided forest walk — in snow or summer, the trails are theirs too.",
     long: [

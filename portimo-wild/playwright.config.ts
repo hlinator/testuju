@@ -11,7 +11,7 @@ export default defineConfig({
   fullyParallel: true,
   workers: 2,
   reporter: [["list"]],
-  use: { baseURL: remote ?? `http://localhost:${PORT}`, trace: "retain-on-failure" },
+  use: { launchOptions: { executablePath: process.env.PW_CHROMIUM }, baseURL: remote ?? `http://localhost:${PORT}`, trace: "retain-on-failure" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: remote ? undefined : {
     command: prod ? `node scripts/next-local.mjs start -p ${PORT}` : `node scripts/next-local.mjs dev -p ${PORT}`,

@@ -19,10 +19,10 @@ export default async function CreditsPage({ params }: PageProps<"/[locale]/credi
     <main>
       <PageHeader compact eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
       <section className="mx-auto max-w-[1440px] px-5 pb-40 md:px-10">
-        <ul className="grid gap-x-10 border-t border-snow/10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-x-10 border-t border-snow/10 sm:grid-cols-2 lg:grid-cols-3">
           {photoList.map((p) => (
-            <li key={p.id} data-credit={p.id} className="flex justify-between gap-4 border-b border-snow/10 py-4 text-sm">
-              <span className="truncate text-mist">{p.alt[locale as Locale]}</span>
+            <li key={p.id} data-credit={p.id} className="flex min-w-0 justify-between gap-4 border-b border-snow/10 py-4 text-sm">
+              <span className="min-w-0 truncate text-mist">{p.alt[locale as Locale]}</span>
               <a href={p.credit.url} target="_blank" rel="noopener noreferrer" className="shrink-0 hover:text-gold-soft">{p.credit.name}</a>
             </li>
           ))}

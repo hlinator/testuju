@@ -44,7 +44,7 @@
         "eyebrow": "June – September",
         "title": "Summer",
         "script": "under a sun that stays",
-        "lead": "From early June to mid-July the sun simply doesn’t set. The river is high and clear, the bogs are full of cloudberries and the evenings go on forever.",
+        "lead": "From early June to early July the sun simply doesn’t set. The river is high and clear, the bogs are full of cloudberries and the evenings go on forever.",
         "facts": [
           {
             "k": "+18 °C",
@@ -97,13 +97,12 @@
     "explore": "Explore",
     "visit": "Visit us",
     "follow": "Follow",
-    "partners": "Trusted partners",
     "credits": "Photo credits",
     "privacy": "Privacy",
     "terms": "Booking terms",
     "project": "A {parent} project",
     "whatsapp": "Chat with us on WhatsApp",
-    "season": "Open all year · Tue–Sat 9:00–18:00"
+    "season": "Open all year"
   },
   "hero": {
     "eyebrow": "Aavasaksa · Lapland · Finland",
@@ -126,7 +125,8 @@
       "eyebrow": "Who we are",
       "text": "We are a small team from the Tornio river valley. We take you out in small groups — never more than eight — to the forests, rivers and hills we grew up in. No queues, no rush. Just snow that squeaks underfoot, a fire that smells of birch, and a sky that does whatever it wants.",
       "sign": "See you by the fire",
-      "signName": "the Portimo Wild team"
+      "signName": "the Portimo Wild team",
+      "more": "Meet the team"
     },
     "seasons": {
       "eyebrow": "Two seasons, one place",
@@ -135,7 +135,7 @@
         "name": "Winter",
         "pitch": "Blue days, aurora nights and snow up to your knees.",
         "link": "Explore winter",
-        "months": "November – April",
+        "months": "December – March",
         "facts": {
           "light": {
             "label": "Daylight in December",
@@ -146,7 +146,7 @@
             "value": "−5 to −25 °C"
           },
           "snow": {
-            "label": "Snow on the ground",
+            "label": "Snow cover",
             "value": "6 months"
           }
         }
@@ -166,14 +166,13 @@
             "value": "+12 to +25 °C"
           },
           "snow": {
-            "label": "Midnight sun on Aavasaksa",
+            "label": "Midnight sun",
             "value": "≈ 1 month"
           }
         }
       },
       "lead": "The same river, the same hills — two completely different worlds. Half the year the Tornio freezes into a white road under the aurora; the other half it runs gold under a sun that barely sets.",
-      "seam": "Same river",
-      "tripsLabel": "Signature trips"
+      "seam": "Same river"
     },
     "rail": {
       "eyebrow": "This season",
@@ -181,31 +180,90 @@
       "all": "All activities",
       "from": "from",
       "minutes": "{h} h",
-      "hoursMin": "{h} h {m} min"
+      "hoursMin": "{h} h {m} min",
+      "prev": "Previous activities",
+      "next": "More activities"
     },
     "interlude": {
-      "winter": "The forest is quietest at −20 °C.",
-      "summer": "At midnight, the river turns to gold."
+      "winter": "The forest is quietest at −20 °C.",
+      "summer": "At midnight, the lake holds its breath.",
+      "title": "When to come",
+      "pick": "Choose a month",
+      "daylight": "Daylight",
+      "dark": "Dark enough for aurora",
+      "always": "All 24 hours",
+      "noDark": "None",
+      "running": "{n} trips run this month",
+      "resting": "No regular trips this month. Ask us about a private one.",
+      "see": {
+        "winter": "See winter trips",
+        "summer": "See summer trips"
+      },
+      "ask": "Ask us",
+      "bars": "The taller the bar, the longer the day.",
+      "months": [
+        "Short blue days and dry snow. The quietest month of the winter.",
+        "The light comes back a little more every day, and the nights are still long.",
+        "Bright snow by day, aurora by night. Many guides’ favourite month.",
+        "The snow softens and the river starts to stir. The valley takes a breath.",
+        "The ice goes out and the birches turn green, almost overnight.",
+        "From the 8th the sun doesn’t set at all. Bring a sleep mask.",
+        "The warmest month. The sun starts setting again early on, but the nights stay light.",
+        "Cloudberries, blueberries and the first dark evenings.",
+        "Autumn colours, mushrooms, and the aurora is back.",
+        "Frost in the mornings, quiet trails, long evenings.",
+        "The first lasting snow, and the river begins to freeze.",
+        "The sun is up for less than three hours. The rest of the day is blue."
+      ]
     },
     "why": {
       "eyebrow": "Why travel with us",
       "items": {
-        "guided": "Local guides",
-        "small": "Max 8 per group",
-        "dogs": "Dog-friendly",
-        "allyear": "All year round",
-        "authentic": "Authentic Lapland",
-        "eco": "Leave no trace"
-      }
+        "guided": {
+          "title": "Guides from the valley",
+          "text": "They grew up here, and speak English, Finnish and German."
+        },
+        "small": {
+          "title": "Eight guests at most",
+          "text": "You hear the forest, not the group."
+        },
+        "dogs": {
+          "title": "Your dog can come",
+          "text": "{n} of our trips are dog-friendly, and we bring the water bowl."
+        },
+        "allyear": {
+          "title": "Honest about the weather",
+          "text": "If we cancel because of conditions, you get your money back."
+        },
+        "authentic": {
+          "title": "A fire and something warm",
+          "text": "Kettle coffee, buns from the bakery in Ylitornio, sausages over the flames."
+        },
+        "eco": {
+          "title": "Leave no trace",
+          "text": "We keep to existing paths and fire sites, and carry everything back out."
+        }
+      },
+      "title": "What you can count on",
+      "lead": "We can’t order the weather or the northern lights. Everything else is our job."
     },
     "place": {
       "eyebrow": "The place",
       "title": "Aavasaksa & the Tornio river",
-      "text": "Aavasaksa hill rises 242 metres above the widest wild river in Europe. Travellers have climbed it since the 1600s to see the midnight sun, and scientists used its summit to measure the shape of the Earth — today part of the UNESCO Struve Geodetic Arc. Sweden is on the other bank.",
+      "text": "Aavasaksa hill rises 242 metres above one of Europe’s last great free-flowing rivers. Travellers have climbed it since the 1600s to see the midnight sun, and scientists used its summit to measure the shape of the Earth — today part of the UNESCO Struve Geodetic Arc. Sweden is on the other bank.",
       "facts": {
-        "arc": "UNESCO Struve Arc",
-        "circle": "15 km to the Arctic Circle",
-        "border": "Border river with Sweden"
+        "hill": {
+          "value": "242 m",
+          "label": "Height of the hill"
+        },
+        "circle": {
+          "value": "19 km",
+          "label": "to the Arctic Circle"
+        },
+        "arc": {
+          "value": "1600s",
+          "label": "First visitors for the midnight sun"
+        }
       },
       "hill": "Aavasaksa hill · 242 m",
       "openMap": "Open in Google Maps"
@@ -217,25 +275,26 @@
     "faq": {
       "eyebrow": "Good to know",
       "title": "Questions before you come",
-      "more": "All questions"
+      "more": "All questions",
+      "ask": "Something else on your mind?",
+      "askLink": "Write to us on WhatsApp"
     },
     "cta": {
       "script": "Let’s create unforgettable memories together",
       "book": "Book your adventure",
-      "contact": "Ask us anything"
+      "contact": "Ask us anything",
+      "notes": [
+        "Free cancellation up to 48 h",
+        "Eight guests at most",
+        "Answers within a day"
+      ]
     }
   },
   "sky": {
     "title": "Right now in Aavasaksa",
     "daylight": "Daylight today",
     "polarDay": "Sun never sets",
-    "polarNight": "Polar night",
-    "aurora": "Aurora chance tonight",
-    "chance": {
-      "low": "Low",
-      "moderate": "Moderate",
-      "high": "High"
-    }
+    "dark": "Dark for aurora"
   },
   "activities": {
     "meta": {
@@ -430,7 +489,7 @@
       }
     ],
     "placeTitle": "The hill we call home",
-    "placeText": "Aavasaksa is one of Finland’s national landscapes: a 242-metre hill above the widest wild river in Europe, with Sweden on the other bank. Its summit is a station of the UNESCO Struve Geodetic Arc, and the Arctic Circle lies just 15 km north."
+    "placeText": "Aavasaksa is one of Finland’s national landscapes: a 242-metre hill above one of Europe’s last great free-flowing rivers, with Sweden on the other bank. Its summit is a station of the UNESCO Struve Geodetic Arc, and the Arctic Circle lies just 19 km north."
   },
   "gallery": {
     "meta": {

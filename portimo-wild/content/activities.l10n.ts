@@ -241,7 +241,7 @@ export const activityTranslations: { fi: Record<string, ActivityTr>; de: Record<
     },
     "tornio-river-canoeing": {
       title: "Kanutour auf dem Tornio",
-      short: "Paddeln Sie auf Europas längstem frei fließendem Fluss — Finnland an einem Ufer, Schweden am anderen.",
+      short: "Paddeln Sie auf einem der letzten großen frei fließenden Flüsse Europas — Finnland an einem Ufer, Schweden am anderen.",
       long: [
         "Der Tornio ist wild, breit und völlig ungestaut. Wir paddeln im Kanadier flussabwärts über ruhige Abschnitte, mit kurzen, verspielten Stromschnellen für alle, die sie möchten, und ruhigem Wasser für alle anderen.",
         "Auf einer Sandinsel machen wir Halt zum Mittagessen am Feuer — genau genommen haben Sie dann schon die Grenze überquert — und baden, wenn das Wetter es erlaubt.",

@@ -23,7 +23,7 @@ export const faqTranslations: { fi: T; de: T } = {
     transfer: { q: "Tarjoatteko kuljetuksia?", a: "Kyllä — yksityiskuljetuksen Rovaniemeltä, Torniosta, Kemistä tai Haaparannalta voi lisätä varauksen yhteydessä." },
     cold: { q: "Kuinka kylmä siellä on?", a: "Joulu–helmikuussa keskilämpö on −10…−15 °C, ja pakkasjaksoina mennään −30 asteeseen. Ilma on kuiva ja tyyni, joten pakkanen tuntuu leudommalta kuin uskoisi." },
     "aurora-when": { q: "Milloin revontulia näkee parhaiten?", a: "Elokuun lopusta huhtikuun alkuun, aina kun taivas on pimeä ja selkeä. Syys- ja maaliskuun päiväntasausten aikaan revontulet ovat usein voimakkaimmillaan." },
-    "midnight-sun": { q: "Milloin on yötön yö?", a: "Kesäkuun alusta heinäkuun puoliväliin aurinko ei laske Aavasaksalla. Juhannus kesäkuun 21. päivän tienoilla on huippu — ja Suomessa suuri juhla." },
+    "midnight-sun": { q: "Milloin on yötön yö?", a: "Kesäkuun alusta heinäkuun alkuun aurinko ei laske Aavasaksalla. Juhannus kesäkuun 21. päivän tienoilla on huippu — ja Suomessa suuri juhla." },
   },
   de: {
     "how-book": { q: "Wie buche ich ein Erlebnis?", a: "Wählen Sie ein Erlebnis, Datum und Uhrzeit und bestätigen Sie Ihre Angaben — die ganze Buchung dauert etwa zwei Minuten. Sie erhalten sofort eine Bestätigung per E-Mail." },
@@ -46,6 +46,6 @@ export const faqTranslations: { fi: T; de: T } = {
     transfer: { q: "Bieten Sie Transfers an?", a: "Ja — private Transfers ab Rovaniemi, Tornio, Kemi und Haparanda können Sie bei der Buchung hinzufügen." },
     cold: { q: "Wie kalt wird es?", a: "Von Dezember bis Februar liegt der Durchschnitt bei −10 bis −15 °C, in Kälteperioden bis −30 °C. Die Luft ist trocken und windstill, daher fühlt es sich milder an, als man erwartet." },
     "aurora-when": { q: "Wann sieht man das Polarlicht am besten?", a: "Von Ende August bis Anfang April, immer wenn der Himmel dunkel und klar ist. Um die Tagundnachtgleichen im September und März ist die Aktivität oft am stärksten." },
-    "midnight-sun": { q: "Wann gibt es die Mitternachtssonne?", a: "Von Anfang Juni bis Mitte Juli geht die Sonne am Aavasaksa nicht unter. Mittsommer um den 21. Juni ist der Höhepunkt — und in Finnland ein großes Fest." },
+    "midnight-sun": { q: "Wann gibt es die Mitternachtssonne?", a: "Von Anfang Juni bis Anfang Juli geht die Sonne am Aavasaksa nicht unter. Mittsommer um den 21. Juni ist der Höhepunkt — und in Finnland ein großes Fest." },
   },
 };

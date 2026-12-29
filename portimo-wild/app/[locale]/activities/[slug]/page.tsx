@@ -27,7 +27,7 @@ function meetingVariants(a: Activity): LocationVariant[] {
   const river = a.meetingPoint.name.toLowerCase().includes("river");
   const unused = (...ids: PhotoId[]) => photo(ids.find((id) => !a.images.includes(id)) ?? ids[0]);
   const winter = { season: "winter" as const, photo: river ? unused("river-winter", "forest-aerial") : unused("forest-aerial", "season-winter") };
-  const summer = { season: "summer" as const, photo: river ? unused("river-aerial", "lupines") : unused("hike-2", "river-aerial"), position: "object-[50%_70%]" };
+  const summer = { season: "summer" as const, photo: river ? unused("river-aerial", "season-summer") : unused("hike-2", "river-aerial"), position: "object-[50%_70%]" };
   if (a.seasons.length > 1) return [winter, summer];
   return [{ ...(a.seasons[0] === "winter" ? winter : summer), season: "all" }];
 }

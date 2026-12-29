@@ -69,3 +69,38 @@ test("a plain click on a rail card still opens the activity", async ({ page }) =
   await link.click();
   await expect(page).toHaveURL(new RegExp(`${href}$`), { timeout: 30_000 });
 });
+
+test("both seasons fit one laptop screen and open on hover and keyboard", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/en");
+  const seasons = page.locator('[data-section="seasons"]');
+  await seasons.scrollIntoViewIfNeeded();
+  expect((await seasons.boundingBox())!.height).toBeLessThanOrEqual(910);
+  const summer = seasons.locator('[data-season-card="summer"]');
+  const winter = seasons.locator('[data-season-card="winter"]');
+  await summer.hover();
+  await expect(summer).toHaveAttribute("data-open", "true");
+  await expect(summer.getByRole("link", { name: /Canoeing/ })).toBeVisible();
+  await seasons.getByRole("button", { name: "Winter" }).press("Enter");
+  await expect(winter).toHaveAttribute("data-open", "true");
+  await expect(winter.getByRole("link", { name: /Northern Lights/ })).toBeVisible();
+});
+
+test("month picker shows the light and the trips of the month", async ({ page }) => {
+  await page.goto("/en");
+  const s = page.locator('[data-section="interlude"]');
+  await s.getByRole("radio", { name: "June" }).check();
+  await expect(s.getByText("All 24 hours")).toBeVisible();
+  await expect(s.getByRole("link", { name: /summer trips/i })).toHaveAttribute("href", /season=summer/);
+  await s.getByRole("radio", { name: "October" }).check();
+  await expect(s.getByText(/No regular trips/)).toBeVisible();
+});
+
+test("rail arrows move the row", async ({ page }) => {
+  await page.goto("/en");
+  const rail = page.locator("[data-rail]");
+  await expect(page.getByRole("button", { name: "Previous activities" })).toBeDisabled();
+  await page.getByRole("button", { name: "More activities" }).click();
+  await expect.poll(() => rail.evaluate((el) => el.scrollLeft)).toBeGreaterThan(150);
+  await expect(page.getByRole("button", { name: "Previous activities" })).toBeEnabled();
+});

@@ -9,7 +9,7 @@ import type { Locale } from "@/content/types";
 import { getAvailability, availableDates } from "@/lib/availability";
 import { quote, ADD_ONS, ADDON_PRICES, type AddOn } from "@/lib/pricing";
 import type { Step } from "@/lib/booking-params";
-import { formatDuration, formatPrice } from "@/lib/format";
+import { formatDuration, formatPrice, dateLocale } from "@/lib/format";
 import { useRouter } from "@/i18n/navigation";
 import { iconMap } from "@/components/brand/icons";
 import { useBooking } from "./useBooking";
@@ -218,7 +218,7 @@ export function BookingFlow() {
               <p className="font-display text-2xl leading-tight">{a.title[locale]}</p>
               <dl className="mt-4 space-y-1 text-sm">
                 {p.date && (
-                  <div className="flex justify-between"><dt className="text-mist">{t("steps.2")}</dt><dd>{new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${p.date}T00:00:00Z`))}{p.time && ` · ${p.time}`}</dd></div>
+                  <div className="flex justify-between"><dt className="text-mist">{t("steps.2")}</dt><dd>{new Intl.DateTimeFormat(dateLocale(locale), { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${p.date}T00:00:00Z`))}{p.time && ` · ${p.time}`}</dd></div>
                 )}
                 {p.step >= 3 && <div className="flex justify-between"><dt className="text-mist">{t("steps.3")}</dt><dd>{p.adults + p.children}</dd></div>}
               </dl>

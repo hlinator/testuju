@@ -1,4 +1,5 @@
 "use client";
+import { dateLocale } from "@/lib/format";
 import { useMemo } from "react";
 import { parseConfirmation } from "@/lib/confirmation";
 import { useSearchParams } from "next/navigation";
@@ -42,7 +43,7 @@ export function Confirmed() {
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
-  const when = new Intl.DateTimeFormat(locale, { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${b.date}T00:00:00Z`));
+  const when = new Intl.DateTimeFormat(dateLocale(locale), { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${b.date}T00:00:00Z`));
 
   return (
     <div className="relative isolate">

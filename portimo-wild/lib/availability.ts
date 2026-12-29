@@ -5,7 +5,7 @@ export type Slot = { time: string; spotsLeft: number };
 const MAX_AHEAD_DAYS = 180;
 const DAY = 86_400_000;
 /** Bookable month ranges (1-based) per season. */
-const SEASON_MONTHS = { winter: [12, 1, 2, 3], summer: [6, 7, 8, 9] } as const;
+export const BOOKABLE_MONTHS = { winter: [12, 1, 2, 3], summer: [6, 7, 8, 9] } as const;
 
 /** Strict YYYY-MM-DD → UTC ms, or null for malformed / impossible dates. */
 export function parseIsoDate(s: string): number | null {
@@ -34,7 +34,7 @@ export function inActivitySeason(activity: Activity, date: string): boolean {
   const t = parseIsoDate(date);
   if (t === null) return false;
   const month = new Date(t).getUTCMonth() + 1;
-  return activity.seasons.some((s) => (SEASON_MONTHS[s] as readonly number[]).includes(month));
+  return activity.seasons.some((s) => (BOOKABLE_MONTHS[s] as readonly number[]).includes(month));
 }
 
 /** Deterministic mock availability; [] when the day cannot be booked. */

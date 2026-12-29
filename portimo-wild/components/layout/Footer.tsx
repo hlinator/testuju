@@ -4,8 +4,6 @@ import { siteConfig } from "@/site.config";
 import { Logo } from "@/components/brand/Logo";
 import { NAV_ITEMS } from "./nav";
 
-const PARTNERS = ["Lapland North", "Eco Trail", "Arctic Guides FI"];
-
 export async function Footer() {
   const t = await getTranslations("footer");
   const n = await getTranslations("nav");
@@ -60,14 +58,6 @@ export async function Footer() {
         </div>
       </div>
       <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <div className="flex flex-wrap items-center gap-x-10 gap-y-3 border-t border-snow/10 py-8">
-          <span className="text-[0.68rem] tracking-[0.3em] text-mist uppercase">{t("partners")}</span>
-          {PARTNERS.map((p) => (
-            <span key={p} className="font-display text-sm text-snow/50 italic">
-              {p}
-            </span>
-          ))}
-        </div>
         <div className="flex flex-col gap-4 border-t border-snow/10 py-8 text-xs text-mist md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {siteConfig.name.primary} {siteConfig.name.script} ·{" "}

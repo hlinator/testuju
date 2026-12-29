@@ -7,3 +7,6 @@ export function formatDuration(min: number, locale: string): string {
 export function formatPrice(eur: number, locale: string): string {
   return new Intl.NumberFormat(locale === "en" ? "en-IE" : locale, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(eur);
 }
+
+/** English dates in British order (12 June 2027): the guests are European. */
+export const dateLocale = (locale: string) => (locale === "en" ? "en-GB" : locale);

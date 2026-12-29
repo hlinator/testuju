@@ -35,10 +35,10 @@ export function FilteredList({ items, showFilters = true }: { items: Item[]; sho
     <div>
       {showFilters && (
         <form aria-label={t("label")} onSubmit={(e) => e.preventDefault()} className="sticky top-20 z-30 -mx-5 flex flex-wrap items-center gap-x-8 gap-y-4 border-y border-snow/10 bg-bg/95 px-5 py-5 md:-mx-10 md:px-10">
-          <fieldset className="flex items-center gap-1">
+          <fieldset className="flex flex-wrap items-center gap-1">
             <legend className="sr-only">{t("season")}</legend>
             {(["all", "winter", "summer"] as const).map((s) => (
-              <label key={s} className={`cursor-pointer rounded-full px-4 py-2 text-[0.7rem] font-semibold tracking-[0.2em] uppercase transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-gold ${f.season === s ? "bg-snow/10 text-gold-soft" : "text-snow/70 hover:text-snow"}`}>
+              <label key={s} className={`cursor-pointer rounded-full px-3 py-2 sm:px-4 text-[0.7rem] font-semibold tracking-[0.2em] uppercase transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-gold ${f.season === s ? "bg-snow/10 text-gold-soft" : "text-snow/70 hover:text-snow"}`}>
                 <input type="radio" name="season" className="sr-only" checked={f.season === s} onChange={() => set({ season: s })} />
                 {t(s)}
               </label>

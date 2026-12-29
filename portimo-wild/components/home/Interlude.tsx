@@ -1,33 +1,28 @@
-import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { photo } from "@/content/photos";
+import { activities } from "@/content/activities";
 import type { Locale } from "@/content/types";
-import { Parallax } from "@/components/motion/Parallax";
-import { Reveal } from "@/components/motion/Reveal";
+import { BOOKABLE_MONTHS } from "@/lib/availability";
+import { WhenToCome } from "./WhenToCome";
 
+/** The pause between trips and practicalities, put to work: pick a month, see its light and what runs. */
 export async function Interlude() {
   const t = await getTranslations("home.interlude");
   const locale = (await getLocale()) as Locale;
+  const img = (s: "winter" | "summer") => {
+    const p = photo(s === "winter" ? "interlude-winter" : "season-summer");
+    return { src: p.src, alt: p.alt[locale] };
+  };
+  const trips = Object.fromEntries(
+    (["winter", "summer"] as const).map((s) => [s, activities.filter((a) => a.seasons.includes(s)).map((a) => ({ slug: a.slug, title: a.title[locale] }))]),
+  ) as Record<"winter" | "summer", { slug: string; title: string }[]>;
   return (
-    <section data-section="interlude" data-fullbleed className="relative h-[85svh] min-h-[520px] overflow-hidden">
-      {(["winter", "summer"] as const).map((s) => {
-        const p = photo(`interlude-${s}`);
-        return (
-          <div key={s} data-variant={s} className="absolute inset-0">
-            <Parallax className="absolute -inset-y-[12%] inset-x-0">
-              <Image src={p.src} alt={p.alt[locale]} fill sizes="100vw" className="object-cover" />
-            </Parallax>
-          </div>
-        );
-      })}
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,var(--bg)_0%,rgba(10,20,28,.15)_25%,rgba(10,20,28,.15)_70%,var(--bg)_100%)]" />
-      <div className="relative mx-auto flex h-full max-w-[1440px] items-center px-5 md:px-10">
-        {(["winter", "summer"] as const).map((s) => (
-          <Reveal key={s} data-variant={s} as="blockquote" className="font-script text-gold-soft max-w-3xl text-[clamp(2.6rem,6vw,5.5rem)] leading-[1.05] drop-shadow-[0_2px_24px_rgba(0,0,0,.5)]">
-            {t(s)}
-          </Reveal>
-        ))}
-      </div>
-    </section>
+    <WhenToCome
+      images={{ winter: img("winter"), summer: img("summer") }}
+      quotes={{ winter: t("winter"), summer: t("summer") }}
+      notes={t.raw("months") as string[]}
+      trips={trips}
+      bookable={{ winter: [...BOOKABLE_MONTHS.winter], summer: [...BOOKABLE_MONTHS.summer] }}
+    />
   );
 }

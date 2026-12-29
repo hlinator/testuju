@@ -30,6 +30,9 @@ export async function FinalCta() {
           <Button href="/book" variant="gold-solid">{t("book")}</Button>
           <Button href="/contact" variant="ghost">{t("contact")}</Button>
         </div>
+        <ul className="mt-12 flex flex-col justify-center gap-x-10 gap-y-2 text-sm text-snow/85 sm:flex-row">
+          {(t.raw("notes") as string[]).map((n) => <li key={n}>{n}</li>)}
+        </ul>
       </Reveal>
     </section>
   );

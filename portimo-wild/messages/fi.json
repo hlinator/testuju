@@ -44,7 +44,7 @@
         "eyebrow": "Kesäkuu – syyskuu",
         "title": "Kesä",
         "script": "auringon alla, joka ei laske",
-        "lead": "Kesäkuun alusta heinäkuun puoliväliin aurinko ei yksinkertaisesti laske. Joki on korkealla ja kirkas, suot täynnä hilloja ja illat jatkuvat loputtomiin.",
+        "lead": "Kesäkuun alusta heinäkuun alkuun aurinko ei yksinkertaisesti laske. Joki on korkealla ja kirkas, suot täynnä hilloja ja illat jatkuvat loputtomiin.",
         "facts": [
           {
             "k": "+18 °C",
@@ -97,13 +97,12 @@
     "explore": "Tutustu",
     "visit": "Käy luonamme",
     "follow": "Seuraa",
-    "partners": "Kumppanimme",
     "credits": "Kuvien tekijät",
     "privacy": "Tietosuoja",
     "terms": "Varausehdot",
     "project": "{parent} -projekti",
     "whatsapp": "Kirjoita meille WhatsAppissa",
-    "season": "Avoinna ympäri vuoden · ti–la 9.00–18.00"
+    "season": "Avoinna ympäri vuoden"
   },
   "hero": {
     "eyebrow": "Aavasaksa · Lappi · Suomi",
@@ -126,7 +125,8 @@
       "eyebrow": "Keitä olemme",
       "text": "Olemme pieni porukka Tornionjokilaaksosta. Viemme sinut pienissä ryhmissä — korkeintaan kahdeksan hengen — niihin metsiin, jokiin ja vaaroihin, joissa olemme kasvaneet. Ei jonoja, ei kiirettä. Vain jalkojen alla narskuva lumi, koivulta tuoksuva nuotio ja taivas, joka tekee mitä haluaa.",
       "sign": "Nähdään nuotiolla",
-      "signName": "Portimo Wildin väki"
+      "signName": "Portimo Wildin väki",
+      "more": "Tutustu tiimiin"
     },
     "seasons": {
       "eyebrow": "Kaksi vuodenaikaa, yksi paikka",
@@ -135,7 +135,7 @@
         "name": "Talvi",
         "pitch": "Sinisiä päiviä, revontuliöitä ja lunta polviin asti.",
         "link": "Tutustu talveen",
-        "months": "marraskuu – huhtikuu",
+        "months": "joulukuu – maaliskuu",
         "facts": {
           "light": {
             "label": "Päivänvaloa joulukuussa",
@@ -166,14 +166,13 @@
             "value": "+12 … +25 °C"
           },
           "snow": {
-            "label": "Yötön yö Aavasaksalla",
+            "label": "Yötön yö",
             "value": "≈ 1 kuukausi"
           }
         }
       },
       "lead": "Sama joki, samat vaarat — kaksi täysin eri maailmaa. Puolet vuodesta Tornionjoki jäätyy valkoiseksi tieksi revontulten alle, toisen puolen se virtaa kultaisena auringon alla, joka tuskin laskee.",
-      "seam": "Sama joki",
-      "tripsLabel": "Suosituimmat retket"
+      "seam": "Sama joki"
     },
     "rail": {
       "eyebrow": "Tällä kaudella",
@@ -181,31 +180,90 @@
       "all": "Kaikki aktiviteetit",
       "from": "alk.",
       "minutes": "{h} h",
-      "hoursMin": "{h} h {m} min"
+      "hoursMin": "{h} h {m} min",
+      "prev": "Edelliset aktiviteetit",
+      "next": "Lisää aktiviteetteja"
     },
     "interlude": {
       "winter": "Metsä on hiljaisimmillaan −20 asteessa.",
-      "summer": "Keskiyöllä joki muuttuu kullaksi."
+      "summer": "Keskiyöllä järvi pidättää hengitystään.",
+      "title": "Milloin kannattaa tulla",
+      "pick": "Valitse kuukausi",
+      "daylight": "Päivänvaloa",
+      "dark": "Pimeää revontulille",
+      "always": "24 tuntia",
+      "noDark": "Ei lainkaan",
+      "running": "{n} retkeä tässä kuussa",
+      "resting": "Ei säännöllisiä retkiä tässä kuussa. Kysy yksityisretkeä.",
+      "see": {
+        "winter": "Katso talviretket",
+        "summer": "Katso kesäretket"
+      },
+      "ask": "Kysy meiltä",
+      "bars": "Mitä korkeampi pylväs, sitä pidempi päivä.",
+      "months": [
+        "Lyhyitä sinisiä päiviä ja kuivaa lunta. Talven hiljaisin kuukausi.",
+        "Valo palaa joka päivä vähän enemmän, ja yöt ovat yhä pitkiä.",
+        "Päivällä kirkkaat hanget, yöllä revontulet. Monen oppaan suosikkikuukausi.",
+        "Lumi pehmenee ja joki alkaa liikahdella. Laakso vetää henkeä.",
+        "Jäät lähtevät ja koivut vihertyvät melkein yhdessä yössä.",
+        "Kuun 8. päivästä alkaen aurinko ei laske ollenkaan. Ota unimaski mukaan.",
+        "Lämpimin kuukausi. Aurinko alkaa taas laskea kuun alussa, mutta yöt pysyvät valoisina.",
+        "Hilloja, mustikoita ja ensimmäiset pimeät illat.",
+        "Ruskaa, sieniä, ja revontulet palaavat.",
+        "Pakkasaamuja, hiljaisia polkuja, pitkiä iltoja.",
+        "Ensimmäinen pysyvä lumi, ja joki alkaa jäätyä.",
+        "Aurinko on ylhäällä alle kolme tuntia. Muu päivä on sininen."
+      ]
     },
     "why": {
       "eyebrow": "Miksi meidän kanssamme",
       "items": {
-        "guided": "Paikalliset oppaat",
-        "small": "Enintään 8 / ryhmä",
-        "dogs": "Koirat tervetulleita",
-        "allyear": "Ympäri vuoden",
-        "authentic": "Aitoa Lappia",
-        "eco": "Ei jälkiä luontoon"
-      }
+        "guided": {
+          "title": "Oppaat jokilaaksosta",
+          "text": "He ovat kasvaneet täällä ja puhuvat suomea, englantia ja saksaa."
+        },
+        "small": {
+          "title": "Enintään kahdeksan vierasta",
+          "text": "Kuulet metsän, et ryhmää."
+        },
+        "dogs": {
+          "title": "Koira pääsee mukaan",
+          "text": "{n} retkeämme sopii koirille, ja tuomme vesikupin."
+        },
+        "allyear": {
+          "title": "Rehellisiä säästä",
+          "text": "Jos perumme olosuhteiden takia, saat rahasi takaisin."
+        },
+        "authentic": {
+          "title": "Nuotio ja jotain lämmintä",
+          "text": "Pannukahvia, pullaa Ylitornion leipomosta ja makkaraa tulilla."
+        },
+        "eco": {
+          "title": "Ei jälkiä luontoon",
+          "text": "Pysymme poluilla ja tulipaikoilla ja tuomme kaiken pois mukanamme."
+        }
+      },
+      "title": "Mihin voit luottaa",
+      "lead": "Säätä ja revontulia emme voi tilata. Kaikki muu on meidän työtämme."
     },
     "place": {
       "eyebrow": "Paikka",
       "title": "Aavasaksa ja Tornionjoki",
-      "text": "Aavasaksan vaara kohoaa 242 metrin korkeuteen Euroopan leveimmän vapaana virtaavan joen yllä. Matkailijat ovat kiivenneet sinne katsomaan yötöntä yötä 1600-luvulta asti, ja tiedemiehet mittasivat huipulta maapallon muotoa — nykyään se on osa Unescon Struven ketjua. Joen toisella puolella on Ruotsi.",
+      "text": "Aavasaksan vaara kohoaa 242 metrin korkeuteen yhden Euroopan viimeisistä suurista vapaana virtaavista joista yllä. Matkailijat ovat kiivenneet sinne katsomaan yötöntä yötä 1600-luvulta asti, ja tiedemiehet mittasivat huipulta maapallon muotoa — nykyään se on osa Unescon Struven ketjua. Joen toisella puolella on Ruotsi.",
       "facts": {
-        "arc": "Unescon Struven ketju",
-        "circle": "15 km napapiirille",
-        "border": "Rajajoki Ruotsin kanssa"
+        "hill": {
+          "value": "242 m",
+          "label": "Vaaran korkeus"
+        },
+        "circle": {
+          "value": "19 km",
+          "label": "napapiirille"
+        },
+        "arc": {
+          "value": "1600-luku",
+          "label": "Ensimmäiset yöttömän yön katsojat"
+        }
       },
       "hill": "Aavasaksan vaara · 242 m",
       "openMap": "Avaa Google Mapsissa"
@@ -217,25 +275,26 @@
     "faq": {
       "eyebrow": "Hyvä tietää",
       "title": "Kysymyksiä ennen tuloa",
-      "more": "Kaikki kysymykset"
+      "more": "Kaikki kysymykset",
+      "ask": "Jäikö jokin askarruttamaan?",
+      "askLink": "Kirjoita meille WhatsAppissa"
     },
     "cta": {
       "script": "Luodaan yhdessä unohtumattomia muistoja",
       "book": "Varaa seikkailusi",
-      "contact": "Kysy meiltä mitä vain"
+      "contact": "Kysy meiltä mitä vain",
+      "notes": [
+        "Maksuton peruutus 48 h ennen",
+        "Enintään kahdeksan vierasta",
+        "Vastaus vuorokaudessa"
+      ]
     }
   },
   "sky": {
     "title": "Nyt Aavasaksalla",
     "daylight": "Päivän pituus",
     "polarDay": "Aurinko ei laske",
-    "polarNight": "Kaamos",
-    "aurora": "Revontulten todennäköisyys",
-    "chance": {
-      "low": "Pieni",
-      "moderate": "Kohtalainen",
-      "high": "Suuri"
-    }
+    "dark": "Pimeää revontulille"
   },
   "activities": {
     "meta": {
@@ -430,7 +489,7 @@
       }
     ],
     "placeTitle": "Vaara, jota kutsumme kodiksi",
-    "placeText": "Aavasaksa on yksi Suomen kansallismaisemista: 242 metriä korkea vaara Euroopan leveimmän vapaan joen yllä, Ruotsi vastarannalla. Huippu on Unescon Struven ketjun mittauspiste, ja napapiiri on vain 15 km pohjoisempana."
+    "placeText": "Aavasaksa on yksi Suomen kansallismaisemista: 242 metriä korkea vaara yhden Euroopan viimeisistä suurista vapaana virtaavista joista yllä, Ruotsi vastarannalla. Huippu on Unescon Struven ketjun mittauspiste, ja napapiiri on vain 19 km pohjoisempana."
   },
   "gallery": {
     "meta": {

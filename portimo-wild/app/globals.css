@@ -192,21 +192,5 @@ html[data-season="summer"] [data-rail-card]:not([data-in-summer]) { display: non
 }
 
 /* --- seasons section --- */
-/* Photo band wipes open from the seam where winter meets summer; detail shots rise in after. */
-.seasons-seam__badge { translate: -50% -50%; }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .seasons-wipe { transition: clip-path 1.5s var(--ease-in-out) var(--d, 0ms); }
-  .seasons-wipe--from-right { clip-path: inset(0 0 0 100%); }
-  .seasons-wipe--from-left { clip-path: inset(0 100% 0 0); }
-  .is-in > .seasons-wipe { clip-path: inset(0 0 0 0); }
-  .seasons-zoom { scale: 1.12; transition: scale 2.2s var(--ease-out) var(--d, 0ms); }
-  .is-in .seasons-zoom { scale: 1; }
-  .seasons-detail { opacity: 0; translate: 0 40px; transition: opacity 1s var(--ease-out), translate 1.2s var(--ease-out); transition-delay: calc(var(--d, 0ms) + 700ms); }
-  .is-in > .seasons-detail { opacity: 1; translate: none; }
-  .seasons-seam__line { scale: 1 0; transition: scale 1.4s var(--ease-in-out) .3s; }
-  .seasons-seam__badge { opacity: 0; scale: .7; transition: opacity .8s var(--ease-out) 1s, scale 1s var(--ease-out) 1s; }
-  [data-section="seasons"]:has(.is-in > .seasons-wipe) .seasons-seam__line { scale: 1; }
-  [data-section="seasons"]:has(.is-in > .seasons-wipe) .seasons-seam__badge { opacity: 1; scale: 1; }
-}
-.seasons-card:hover .seasons-zoom { scale: 1.035; transition-duration: 1.4s; transition-delay: 0ms; }
+.seasons-panel { transition: flex-grow .9s var(--ease-out); }
 /* --- end seasons --- */

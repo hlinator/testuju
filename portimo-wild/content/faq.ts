@@ -24,7 +24,7 @@ const raw: Raw[] = [
   { id: "transfer", group: "getting-here", q: "Do you offer transfers?", a: "Yes — private transfers from Rovaniemi, Tornio, Kemi and Haparanda can be added during booking." },
   { id: "cold", group: "weather", q: "How cold does it get?", a: "December to February averages −10 to −15 °C, with colder spells down to −30 °C. The air is dry and still, so it feels milder than you'd expect." },
   { id: "aurora-when", group: "weather", q: "When is the best time for the northern lights?", a: "From late August to early April, whenever the sky is dark and clear. Around the equinoxes in September and March, activity is often strongest." },
-  { id: "midnight-sun", group: "weather", q: "When is the midnight sun?", a: "From early June to mid-July the sun doesn't set at Aavasaksa. Midsummer around 21 June is the peak — and a big celebration in Finland." },
+  { id: "midnight-sun", group: "weather", q: "When is the midnight sun?", a: "From early June to early July the sun doesn't set at Aavasaksa. Midsummer around 21 June is the peak — and a big celebration in Finland." },
 ];
 
 const l = (id: string, key: "q" | "a", en: string): L10n => ({

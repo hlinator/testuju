@@ -50,11 +50,11 @@ export async function SeasonPage({ season, locale }: { season: SeasonKey; locale
 
       <section className="mx-auto grid max-w-[1440px] gap-16 px-5 py-32 md:grid-cols-12 md:px-10 md:py-44">
         <Reveal as="p" className="font-display text-[clamp(1.5rem,2.6vw,2.3rem)] leading-snug md:col-span-7">{t("lead")}</Reveal>
-        <dl className="grid grid-cols-2 gap-x-8 gap-y-10 md:col-span-4 md:col-start-9">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-10 md:col-span-4 md:col-start-9">
           {raw.facts.map((f, i) => (
             <Reveal key={f.k} delay={i * 100}>
               <dt className="font-display text-3xl text-gold-soft">{f.k}</dt>
-              <dd className="mt-2 text-sm text-mist">{f.v}</dd>
+              <dd className="mt-2 text-sm break-words hyphens-auto text-mist">{f.v}</dd>
             </Reveal>
           ))}
         </dl>

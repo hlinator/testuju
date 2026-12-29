@@ -40,7 +40,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-5 pb-36 md:px-10 md:pb-48">
+      <section id="team" className="mx-auto max-w-[1440px] scroll-mt-28 px-5 pb-36 md:px-10 md:pb-48">
         <h2 className="text-[0.7rem] font-medium tracking-[0.32em] text-gold uppercase">{t("teamTitle")}</h2>
         <ul className="mt-14 grid gap-14 md:grid-cols-3 md:gap-10">
           {team.map((m, i) => (

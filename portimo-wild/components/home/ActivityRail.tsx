@@ -10,12 +10,12 @@ export async function ActivityRail() {
   const t = await getTranslations("home.rail");
   const locale = (await getLocale()) as Locale;
   return (
-    <section data-section="activities" className="pb-36 md:pb-56">
+    <section data-section="activities" className="py-16 md:py-20">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-end justify-between gap-8 px-5 md:px-10">
         <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
         <Button href="/activities">{t("all")}</Button>
       </div>
-      <RailScroller label={t("title")}>
+      <RailScroller label={t("title")} prev={t("prev")} next={t("next")}>
         {activities.map((a) => (
           <li
             key={a.slug}

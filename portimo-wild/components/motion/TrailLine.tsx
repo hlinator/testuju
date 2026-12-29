@@ -21,7 +21,7 @@ export function TrailLine() {
       const h = host.scrollHeight;
       const pts: [number, number][] = [];
       const step = 360;
-      const g = Math.min(Math.max(w * 0.022, 16), 40); // hug the left gutter
+      const g = Math.min(w * 0.012, 15); // stays inside the page margin, clear of the text
       for (let y = 0, i = 0; y <= h; y += step, i++) {
         const x = i % 2 === 0 ? g * 0.55 : g * 1.6;
         pts.push([x, y]);

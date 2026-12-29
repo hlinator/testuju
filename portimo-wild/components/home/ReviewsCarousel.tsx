@@ -1,8 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Star } from "@/components/brand/icons";
+import Image from "next/image";
+import { Link } from "@/i18n/navigation";
+import { Arrow, Star } from "@/components/brand/icons";
 
-type Item = { text: string; who: string; meta: string; rating: number };
+type Item = { text: string; who: string; trip: { href: string; title: string }; image: { src: string }; rating: number };
 
 /** Slow cross-fade; pauses on hover/focus; dots are real buttons. */
 export function ReviewsCarousel({ items }: { items: Item[] }) {
@@ -30,8 +32,13 @@ export function ReviewsCarousel({ items }: { items: Item[] }) {
           <figure
             key={k}
             aria-hidden={k !== i}
-            className={`col-start-1 row-start-1 transition-all duration-[1.2s] ease-[var(--ease-out)] ${k === i ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
+            inert={k !== i}
+            className={`col-start-1 row-start-1 grid items-center gap-8 transition-all md:grid-cols-12 md:gap-14 duration-[1.2s] ease-[var(--ease-out)] ${k === i ? "opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
           >
+            <div className="relative aspect-[3/2] overflow-hidden rounded-[4px] md:col-span-5 md:aspect-[5/4]">
+              <Image src={r.image.src} alt="" fill sizes="(min-width: 768px) 40vw, 92vw" className="object-cover object-[50%_35%]" />
+            </div>
+            <div className="md:col-span-7">
             <div className="flex gap-1 text-gold" aria-label={`${r.rating} / 5`}>
               {Array.from({ length: r.rating }, (_, s) => (
                 <Star key={s} size={16} fill="currentColor" />
@@ -39,12 +46,13 @@ export function ReviewsCarousel({ items }: { items: Item[] }) {
             </div>
             <blockquote className="font-display mt-8 text-[clamp(1.5rem,2.6vw,2.2rem)] leading-[1.35]">“{r.text}”</blockquote>
             <figcaption className="mt-8 text-sm">
-              <span className="text-snow">{r.who}</span> <span className="text-mist">· {r.meta}</span>
+              <span className="text-snow">{r.who}</span> <Link href={r.trip.href} className="group/t mt-1 flex items-center gap-2 text-gold-soft hover:text-snow">{r.trip.title} <Arrow size={13} className="transition-transform group-hover/t:translate-x-1" /></Link>
             </figcaption>
+            </div>
           </figure>
         ))}
       </div>
-      <div className="mt-10 flex gap-3">
+      <div className="mt-8 flex gap-3 md:ml-[calc(41.666%+1.5rem)]">
         {items.map((_, k) => (
           <button key={k} type="button" aria-label={`${k + 1} / ${items.length}`} aria-current={k === i} onClick={() => setI(k)} className="group py-3">
             <span className={`block h-px transition-all duration-500 ${k === i ? "w-12 bg-gold" : "w-6 bg-snow/30 group-hover:bg-snow/60"}`} />

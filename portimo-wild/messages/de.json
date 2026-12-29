@@ -44,7 +44,7 @@
         "eyebrow": "Juni – September",
         "title": "Sommer",
         "script": "unter einer Sonne, die bleibt",
-        "lead": "Von Anfang Juni bis Mitte Juli geht die Sonne einfach nicht unter. Der Fluss ist hoch und klar, die Moore voller Moltebeeren, und die Abende enden nie.",
+        "lead": "Von Anfang Juni bis Anfang Juli geht die Sonne einfach nicht unter. Der Fluss ist hoch und klar, die Moore voller Moltebeeren, und die Abende enden nie.",
         "facts": [
           {
             "k": "+18 °C",
@@ -97,13 +97,12 @@
     "explore": "Entdecken",
     "visit": "Besuchen Sie uns",
     "follow": "Folgen",
-    "partners": "Unsere Partner",
     "credits": "Bildnachweise",
     "privacy": "Datenschutz",
     "terms": "Buchungsbedingungen",
     "project": "Ein Projekt von {parent}",
     "whatsapp": "Schreiben Sie uns auf WhatsApp",
-    "season": "Ganzjährig geöffnet · Di–Sa 9:00–18:00"
+    "season": "Ganzjährig geöffnet"
   },
   "hero": {
     "eyebrow": "Aavasaksa · Lappland · Finnland",
@@ -126,7 +125,8 @@
       "eyebrow": "Wer wir sind",
       "text": "Wir sind ein kleines Team aus dem Tornio-Tal. Wir nehmen Sie in kleinen Gruppen mit — nie mehr als acht Personen — in die Wälder, an die Flüsse und auf die Hügel, zwischen denen wir aufgewachsen sind. Keine Warteschlangen, keine Eile. Nur Schnee, der unter den Füßen knirscht, ein Feuer, das nach Birke duftet, und ein Himmel, der tut, was er will.",
       "sign": "Wir sehen uns am Feuer",
-      "signName": "Ihr Portimo-Wild-Team"
+      "signName": "Ihr Portimo-Wild-Team",
+      "more": "Das Team kennenlernen"
     },
     "seasons": {
       "eyebrow": "Zwei Jahreszeiten, ein Ort",
@@ -135,7 +135,7 @@
         "name": "Winter",
         "pitch": "Blaue Tage, Polarlichtnächte und Schnee bis zu den Knien.",
         "link": "Den Winter entdecken",
-        "months": "November – April",
+        "months": "Dezember – März",
         "facts": {
           "light": {
             "label": "Tageslicht im Dezember",
@@ -166,14 +166,13 @@
             "value": "+12 bis +25 °C"
           },
           "snow": {
-            "label": "Mitternachtssonne am Aavasaksa",
+            "label": "Mitternachtssonne",
             "value": "≈ 1 Monat"
           }
         }
       },
       "lead": "Derselbe Fluss, dieselben Hügel — zwei völlig verschiedene Welten. Ein halbes Jahr friert der Tornio zu einer weißen Straße unter dem Polarlicht, das andere halbe Jahr fließt er golden unter einer Sonne, die kaum untergeht.",
-      "seam": "Derselbe Fluss",
-      "tripsLabel": "Unsere Klassiker"
+      "seam": "Derselbe Fluss"
     },
     "rail": {
       "eyebrow": "Diese Saison",
@@ -181,31 +180,90 @@
       "all": "Alle Erlebnisse",
       "from": "ab",
       "minutes": "{h} Std.",
-      "hoursMin": "{h} Std. {m} Min."
+      "hoursMin": "{h} Std. {m} Min.",
+      "prev": "Vorherige Erlebnisse",
+      "next": "Weitere Erlebnisse"
     },
     "interlude": {
-      "winter": "Bei −20 °C ist der Wald am stillsten.",
-      "summer": "Um Mitternacht wird der Fluss zu Gold."
+      "winter": "Bei −20 °C ist der Wald am stillsten.",
+      "summer": "Um Mitternacht hält der See den Atem an.",
+      "title": "Wann kommen?",
+      "pick": "Monat wählen",
+      "daylight": "Tageslicht",
+      "dark": "Dunkel genug für Polarlicht",
+      "always": "24 Stunden",
+      "noDark": "Gar nicht",
+      "running": "{n} Touren in diesem Monat",
+      "resting": "In diesem Monat keine festen Touren. Fragen Sie nach einer privaten.",
+      "see": {
+        "winter": "Wintertouren ansehen",
+        "summer": "Sommertouren ansehen"
+      },
+      "ask": "Fragen Sie uns",
+      "bars": "Je höher der Balken, desto länger der Tag.",
+      "months": [
+        "Kurze blaue Tage und trockener Schnee. Der stillste Monat des Winters.",
+        "Jeden Tag kommt etwas mehr Licht zurück, und die Nächte sind noch lang.",
+        "Tagsüber heller Schnee, nachts Polarlicht. Für viele Guides der schönste Monat.",
+        "Der Schnee wird weich, der Fluss beginnt sich zu regen. Das Tal holt Luft.",
+        "Das Eis geht, und die Birken werden fast über Nacht grün.",
+        "Ab dem 8. geht die Sonne gar nicht mehr unter. Nehmen Sie eine Schlafmaske mit.",
+        "Der wärmste Monat. Anfang Juli geht die Sonne wieder unter, doch die Nächte bleiben hell.",
+        "Moltebeeren, Blaubeeren und die ersten dunklen Abende.",
+        "Herbstfarben, Pilze, und das Polarlicht ist zurück.",
+        "Frost am Morgen, stille Wege, lange Abende.",
+        "Der erste bleibende Schnee, und der Fluss beginnt zuzufrieren.",
+        "Die Sonne steht keine drei Stunden am Himmel. Der Rest des Tages ist blau."
+      ]
     },
     "why": {
       "eyebrow": "Warum mit uns",
       "items": {
-        "guided": "Einheimische Guides",
-        "small": "Max. 8 pro Gruppe",
-        "dogs": "Hunde willkommen",
-        "allyear": "Das ganze Jahr",
-        "authentic": "Echtes Lappland",
-        "eco": "Keine Spuren hinterlassen"
-      }
+        "guided": {
+          "title": "Guides aus dem Tal",
+          "text": "Sie sind hier aufgewachsen und sprechen Deutsch, Englisch und Finnisch."
+        },
+        "small": {
+          "title": "Höchstens acht Gäste",
+          "text": "Sie hören den Wald, nicht die Gruppe."
+        },
+        "dogs": {
+          "title": "Ihr Hund darf mit",
+          "text": "{n} unserer Touren sind hundefreundlich. Den Wassernapf bringen wir mit."
+        },
+        "allyear": {
+          "title": "Ehrlich beim Wetter",
+          "text": "Wenn wir wegen der Bedingungen absagen, bekommen Sie Ihr Geld zurück."
+        },
+        "authentic": {
+          "title": "Ein Feuer und etwas Warmes",
+          "text": "Kesselkaffee, Zimtschnecken aus der Bäckerei in Ylitornio, Würstchen über der Glut."
+        },
+        "eco": {
+          "title": "Keine Spuren",
+          "text": "Wir bleiben auf bestehenden Wegen und Feuerstellen und nehmen alles wieder mit."
+        }
+      },
+      "title": "Worauf Sie sich verlassen können",
+      "lead": "Wetter und Polarlicht können wir nicht bestellen. Alles andere ist unsere Aufgabe."
     },
     "place": {
       "eyebrow": "Der Ort",
       "title": "Aavasaksa & der Fluss Tornio",
-      "text": "Der Aavasaksa erhebt sich 242 Meter über dem breitesten wilden Fluss Europas. Seit dem 17. Jahrhundert steigen Reisende hinauf, um die Mitternachtssonne zu sehen, und Wissenschaftler vermaßen von seinem Gipfel aus die Form der Erde — heute Teil des UNESCO-Struve-Bogens. Am anderen Ufer liegt Schweden.",
+      "text": "Der Aavasaksa erhebt sich 242 Meter über einem der letzten großen frei fließenden Flüsse Europas. Seit dem 17. Jahrhundert steigen Reisende hinauf, um die Mitternachtssonne zu sehen, und Wissenschaftler vermaßen von seinem Gipfel aus die Form der Erde — heute Teil des UNESCO-Struve-Bogens. Am anderen Ufer liegt Schweden.",
       "facts": {
-        "arc": "UNESCO-Struve-Bogen",
-        "circle": "15 km bis zum Polarkreis",
-        "border": "Grenzfluss zu Schweden"
+        "hill": {
+          "value": "242 m",
+          "label": "Höhe des Berges"
+        },
+        "circle": {
+          "value": "19 km",
+          "label": "bis zum Polarkreis"
+        },
+        "arc": {
+          "value": "17. Jh.",
+          "label": "Erste Gäste der Mitternachtssonne"
+        }
       },
       "hill": "Aavasaksa-Hügel · 242 m",
       "openMap": "In Google Maps öffnen"
@@ -217,25 +275,26 @@
     "faq": {
       "eyebrow": "Gut zu wissen",
       "title": "Fragen vor Ihrer Reise",
-      "more": "Alle Fragen"
+      "more": "Alle Fragen",
+      "ask": "Noch etwas offen?",
+      "askLink": "Schreiben Sie uns auf WhatsApp"
     },
     "cta": {
       "script": "Lassen Sie uns gemeinsam unvergessliche Erinnerungen schaffen",
       "book": "Abenteuer buchen",
-      "contact": "Fragen Sie uns alles"
+      "contact": "Fragen Sie uns alles",
+      "notes": [
+        "Kostenlos stornieren bis 48 h vorher",
+        "Höchstens acht Gäste",
+        "Antwort innerhalb eines Tages"
+      ]
     }
   },
   "sky": {
     "title": "Gerade in Aavasaksa",
     "daylight": "Tageslicht heute",
     "polarDay": "Die Sonne geht nicht unter",
-    "polarNight": "Polarnacht",
-    "aurora": "Polarlicht-Chance heute",
-    "chance": {
-      "low": "Gering",
-      "moderate": "Mittel",
-      "high": "Hoch"
-    }
+    "dark": "Dunkel für Polarlicht"
   },
   "activities": {
     "meta": {
@@ -430,7 +489,7 @@
       }
     ],
     "placeTitle": "Der Hügel, den wir Zuhause nennen",
-    "placeText": "Der Aavasaksa ist eine der Nationallandschaften Finnlands: ein 242 Meter hoher Hügel über dem breitesten wilden Fluss Europas, am anderen Ufer liegt Schweden. Sein Gipfel ist ein Messpunkt des UNESCO-Struve-Bogens, und der Polarkreis liegt nur 15 km weiter nördlich."
+    "placeText": "Der Aavasaksa ist eine der Nationallandschaften Finnlands: ein 242 Meter hoher Hügel über einem der letzten großen frei fließenden Flüsse Europas, am anderen Ufer liegt Schweden. Sein Gipfel ist ein Messpunkt des UNESCO-Struve-Bogens, und der Polarkreis liegt nur 19 km weiter nördlich."
   },
   "gallery": {
     "meta": {
