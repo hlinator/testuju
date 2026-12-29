@@ -24,6 +24,17 @@ npx playwright test      # e2e against a dev server on :3100
 PW_BASE_URL=https://portimo-wild.vercel.app npx playwright test   # same suite against a deployment
 ```
 
+## Design
+
+- Two seasons, two themes: winter is the blue hour (dark), summer is daylight (light). Tokens live at the top of `app/globals.css`.
+- One typeface (Familjen Grotesk) and one action colour (falu red). Red is only for buttons and the chosen day.
+- The “year of light” chart and the figures in the hero are calculated from the sun’s position at Aavasaksa (`lib/sun.ts`, `lib/light.ts`), not typed in.
+- Voice: short, dry, concrete. No superlatives, no promises about the weather.
+
+## Before real use
+
+Reviews, team names and portraits are samples; booking and the contact form send nothing; there is no privacy page yet.
+
 ## Deploy
 
 ```bash

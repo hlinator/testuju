@@ -1,4 +1,5 @@
 "use client";
+import { dateLocale } from "@/lib/format";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Arrow } from "@/components/brand/icons";
@@ -61,9 +62,9 @@ export function Calendar({
     }
   };
 
-  const title = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${month}-01T00:00:00Z`));
-  const weekdays = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 1 + i))));
-  const full = (d: string) => new Intl.DateTimeFormat(locale, { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
+  const title = new Intl.DateTimeFormat(dateLocale(locale), { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${month}-01T00:00:00Z`));
+  const weekdays = Array.from({ length: 7 }, (_, i) => new Intl.DateTimeFormat(dateLocale(locale), { weekday: "short", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 1 + i))));
+  const full = (d: string) => new Intl.DateTimeFormat(dateLocale(locale), { dateStyle: "full", timeZone: "UTC" }).format(new Date(`${d}T00:00:00Z`));
   const anyAvailable = days.list.some(isAvailable);
   const cells: (string | null)[] = [...Array(days.lead).fill(null), ...days.list];
   const weeks = Array.from({ length: Math.ceil(cells.length / 7) }, (_, i) => cells.slice(i * 7, i * 7 + 7));
@@ -71,13 +72,13 @@ export function Calendar({
   return (
     <div className="max-w-md">
       <div className="flex items-center justify-between">
-        <p aria-live="polite" className="font-display text-2xl capitalize">{title}</p>
+        <p aria-live="polite" className="font-semibold tracking-[-0.02em] text-2xl capitalize">{title}</p>
         <div className="flex gap-2">
           {[-1, 1].map((n) => {
             const target = shiftMonth(month, n);
             const disabled = target < minMonth || target > maxMonth;
             return (
-              <button key={n} type="button" disabled={disabled} aria-label={n < 0 ? t("prev") : t("next")} onClick={() => setMonth(target)} className="grid size-10 place-items-center rounded-full border border-snow/15 transition-colors hover:border-gold disabled:opacity-30 disabled:hover:border-snow/15">
+              <button key={n} type="button" disabled={disabled} aria-label={n < 0 ? t("prev") : t("next")} onClick={() => setMonth(target)} className="grid size-11 place-items-center rounded-sm border-[1.5px] border-ink/40 hover:border-ink disabled:opacity-30 disabled:hover:border-ink/40">
                 <Arrow size={16} className={n < 0 ? "rotate-180" : ""} />
               </button>
             );
@@ -85,7 +86,7 @@ export function Calendar({
         </div>
       </div>
       <div role="grid" ref={grid} onKeyDown={onKey} aria-label={title} className="mt-6">
-        <div role="row" className="grid grid-cols-7 text-center text-[0.62rem] tracking-[0.18em] text-mist uppercase">
+        <div role="row" className="grid grid-cols-7 text-center text-sm text-muted">
           {weekdays.map((w) => <span role="columnheader" key={w} className="py-2">{w}</span>)}
         </div>
         {weeks.map((week, wi) => (
@@ -105,12 +106,11 @@ export function Calendar({
                     aria-label={`${full(d)}, ${ok ? t("available") : t("unavailable")}`}
                     onClick={() => ok && onSelect(d)}
                     onFocus={() => setFocus(d)}
-                    className={`relative grid aspect-square w-full place-items-center rounded-full text-sm tabular-nums transition-colors duration-300 ${
-                      sel ? "bg-gold text-night" : ok ? "hover:bg-snow/10" : "cursor-not-allowed text-snow/25"
+                    className={`relative grid aspect-square w-full place-items-center rounded-sm tabular-nums transition-colors ${
+                      sel ? "bg-btn font-semibold text-white" : ok ? "bg-ink/10 font-semibold hover:bg-ink/25" : "cursor-not-allowed text-muted/60"
                     }`}
                   >
                     {+d.slice(8)}
-                    {ok && !sel && <span aria-hidden className="absolute bottom-1.5 size-1 rounded-full bg-gold" />}
                   </button>
                 </span>
               );
@@ -118,7 +118,7 @@ export function Calendar({
           </div>
         ))}
       </div>
-      {!anyAvailable && <p className="mt-4 text-sm text-mist">{t("none")}</p>}
+      {!anyAvailable && <p className="mt-4 text-sm text-muted">{t("none")}</p>}
     </div>
   );
 }

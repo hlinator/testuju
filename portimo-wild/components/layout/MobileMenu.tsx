@@ -60,54 +60,50 @@ export function MobileMenu() {
           setClosing(false);
           setOpen(true);
         }}
-        className="grid size-10 place-items-center lg:hidden"
+        className="-mr-2 grid size-11 place-items-center xl:hidden"
       >
-        <span aria-hidden className="flex w-6 flex-col gap-1.5">
-          <span className="h-px w-full bg-snow" />
-          <span className="ml-auto h-px w-2/3 bg-gold" />
-        </span>
+        <svg aria-hidden viewBox="0 0 24 24" className="size-7" stroke="currentColor" strokeWidth="2">
+          <path d="M2 8h20M2 16h20" />
+        </svg>
       </button>
       {typeof document !== "undefined" &&
         createPortal(
           (open || closing) && (
-              <div
-                ref={dialog}
-                role="dialog"
-                aria-modal="true"
-                aria-label={t("menu")}
-                onAnimationEnd={(e) => e.target === e.currentTarget && !open && setClosing(false)}
-                className={`${open ? "menu-in" : "menu-out"} fixed inset-0 z-[70] flex flex-col bg-bg px-6 pt-6 pb-10`}
-              >
-                <div className="flex items-center justify-between">
-                  <SeasonSwitch />
-                  <button
-                    type="button"
-                    aria-label={t("close")}
-                    onClick={close}
-                    className="grid size-10 place-items-center text-2xl"
-                  >
-                    <span aria-hidden>×</span>
-                  </button>
-                </div>
-                <nav aria-label={t("main")} className="mt-12 flex-1">
-                  <ul className="space-y-3">
-                    {NAV_ITEMS.map((n, i) => (
-                      <li key={n.key} className="reveal-up" style={{ animationDelay: `${80 + i * 50}ms` }}>
-                        <Link href={n.href} className="font-display block text-4xl leading-tight">
-                          {t(n.key)}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-                <div className="flex items-center justify-between gap-4">
-                  <Button href="/book">{t("book")}</Button>
-                  <Suspense fallback={null}>
-                    <LocaleSwitch />
-                  </Suspense>
-                </div>
+            <div
+              ref={dialog}
+              role="dialog"
+              aria-modal="true"
+              aria-label={t("menu")}
+              onAnimationEnd={(e) => e.target === e.currentTarget && !open && setClosing(false)}
+              className={`${open ? "menu-in" : "menu-out"} fixed inset-0 z-[70] flex flex-col gap-8 overflow-y-auto overscroll-contain bg-bg`}
+            >
+              <div className="wrap flex h-[4.5rem] shrink-0 items-center justify-between">
+                <SeasonSwitch words />
+                <button type="button" aria-label={t("close")} onClick={close} className="-mr-2 grid size-11 place-items-center">
+                  <svg aria-hidden viewBox="0 0 24 24" className="size-7" stroke="currentColor" strokeWidth="2">
+                    <path d="m5 5 14 14M19 5 5 19" />
+                  </svg>
+                </button>
               </div>
-            ),
+              <nav aria-label={t("main")} className="wrap flex-1">
+                <ul>
+                  {NAV_ITEMS.map((n) => (
+                    <li key={n.key}>
+                      <Link href={n.href} className="block py-2 text-[clamp(1.9rem,8vw,2.75rem)] leading-tight font-semibold tracking-[-0.03em]">
+                        {t(n.key)}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              <div className="wrap flex items-center justify-between gap-4 pb-8">
+                <Button href="/book" variant="primary">{t("book")}</Button>
+                <Suspense fallback={null}>
+                  <LocaleSwitch up />
+                </Suspense>
+              </div>
+            </div>
+          ),
           document.body,
         )}
     </>

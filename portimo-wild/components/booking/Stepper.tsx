@@ -19,18 +19,16 @@ export function Stepper({ step, maxReachable, onJump }: { step: Step; maxReachab
                 onClick={() => onJump(s)}
                 className="group w-full text-left disabled:cursor-default"
               >
-                <span className="relative block h-px overflow-hidden bg-snow/15">
-                  <span className={`absolute inset-0 origin-left bg-gold transition-transform duration-700 ease-[var(--ease-out)] ${state === "todo" ? "scale-x-0" : "scale-x-100"}`} />
-                </span>
-                <span className={`mt-3 flex items-baseline gap-2 text-[0.66rem] font-semibold tracking-[0.2em] uppercase transition-colors ${state === "current" ? "text-gold-soft" : state === "done" ? "text-snow/80 group-enabled:group-hover:text-snow" : "text-snow/35"}`}>
-                  <span className="font-display text-sm tracking-normal tabular-nums">0{s}</span>
-                  <span className="hidden md:inline">{t(`steps.${s}`)}</span>
+                <span aria-hidden className={`block h-1 rounded-full ${state === "todo" ? "bg-ink/20" : "bg-ink"}`} />
+                <span className={`mt-2 block text-sm leading-tight ${state === "current" ? "font-semibold" : "text-muted group-enabled:group-hover:underline"}`}>
+                  {s}<span className="hidden md:inline"> {t(`steps.${s}`)}</span>
                 </span>
               </button>
             </li>
           );
         })}
       </ol>
+      <p aria-hidden className="mt-1 font-semibold md:hidden">{t(`steps.${step}`)}</p>
     </nav>
   );
 }

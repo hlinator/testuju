@@ -10,7 +10,6 @@ import { coordsLabel, directionsUrl, embedUrl, mapsUrl } from "@/lib/maps";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { MapEmbed } from "@/components/contact/MapEmbed";
-import { Reveal } from "@/components/motion/Reveal";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/contact">): Promise<Metadata> {
   const { locale } = await params;
@@ -24,7 +23,6 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   const t = await getTranslations("contact");
   const m = await getTranslations("contact.map");
   const routes = t.raw("routes") as { from: string; how: string }[];
-  const dt = "text-[0.66rem] tracking-[0.24em] text-mist uppercase";
   const { postal } = siteConfig;
   const ld = {
     "@context": "https://schema.org",
@@ -41,57 +39,60 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/conta
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
-      <PageHeader eyebrow={t("eyebrow")} title={t("title")} lead={t("lead")} />
-      <div className="mx-auto grid max-w-[1440px] gap-20 px-5 pb-32 md:px-10 lg:grid-cols-12">
+      <PageHeader title={t("title")} lead={t("lead")} />
+      <div className="wrap grid gap-x-16 gap-y-14 pb-[clamp(4rem,8vw,7.5rem)] lg:grid-cols-12">
         <div className="lg:col-span-7">
           <ContactForm />
         </div>
-        <aside className="lg:col-span-4 lg:col-start-9">
-          <h2 className="font-display text-2xl">{t("details")}</h2>
-          <dl className="mt-8 space-y-6">
-            <div><dt className={dt}>Email</dt><dd className="mt-1"><a href={`mailto:${siteConfig.email}`} className="hover:text-gold-soft">{siteConfig.email}</a></dd></div>
-            <div><dt className={dt}>{t("phone")}</dt><dd className="mt-1"><a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="hover:text-gold-soft">{siteConfig.phone}</a></dd></div>
-            <div><dt className={dt}>{t("whatsapp")}</dt><dd className="mt-1"><a href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="hover:text-gold-soft">{siteConfig.whatsapp}</a></dd></div>
-            <div><dt className={dt}>{t("address")}</dt><dd className="mt-1">{siteConfig.address}</dd></div>
+        <aside className="lg:col-span-5">
+          <h2 className="text-2xl">{t("details")}</h2>
+          <dl className="mt-4 border-b border-ink/20">
+            {[
+              [t("form.email"), <a key="e" href={`mailto:${siteConfig.email}`} className="link">{siteConfig.email}</a>],
+              [t("phone"), <a key="p" href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="link">{siteConfig.phone}</a>],
+              [t("whatsapp"), <a key="w" href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="link">{siteConfig.whatsapp}</a>],
+              [t("address"), siteConfig.address],
+              [t("hoursLabel"), t("hours")],
+            ].map(([k, v]) => (
+              <div key={String(k)} className="grid grid-cols-[7.5rem_1fr] gap-4 border-t border-ink/20 py-3">
+                <dt className="text-muted">{k}</dt>
+                <dd className="min-w-0 break-words">{v}</dd>
+              </div>
+            ))}
           </dl>
-          <p className="mt-6 text-sm text-mist">{t("hours")}</p>
         </aside>
       </div>
-      <section className="mx-auto grid max-w-[1440px] items-center gap-16 px-5 pb-40 md:px-10 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h2 className="font-display text-[clamp(2rem,3.4vw,3rem)] leading-tight">{t("gettingHere")}</h2>
-          <ul className="mt-10 divide-y divide-snow/10 border-y border-snow/10">
-            {routes.map((r) => (
-              <li key={r.from} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-5">
-                <span className="font-display text-xl">{r.from}</span>
-                <span className="text-mist">{r.how}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <Reveal className="lg:col-span-6 lg:col-start-7">
-          <MapEmbed
-            src={embedUrl(locale)}
-            title={m("title")}
-            showLabel={m("show")}
-            note={m("note")}
-            preview={(["winter", "summer"] as const).map((s) => {
-              const p = photo(s === "winter" ? "forest-aerial" : "river-aerial");
-              return <Image key={s} data-variant={s} src={p.src} alt="" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />;
-            })}
-          />
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-[0.7rem] tracking-[0.2em] uppercase">
-            <span className="text-mist tabular-nums">{coordsLabel}</span>
-            <span className="flex flex-wrap gap-x-6 gap-y-3">
-              <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="border-b border-gold/50 pb-1 text-gold-soft transition-colors hover:border-gold-soft hover:text-snow">
-                {m("directions")} <span aria-hidden>↗</span>
-              </a>
-              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="border-b border-snow/20 pb-1 text-snow/80 transition-colors hover:border-snow hover:text-snow">
-                {m("open")} <span aria-hidden>↗</span>
-              </a>
-            </span>
+      <section className="bg-bg-2">
+        <div className="wrap section-y grid gap-x-16 gap-y-10 lg:grid-cols-2">
+          <div>
+            <h2 className="title-md">{t("gettingHere")}</h2>
+            <dl className="mt-6 border-b border-ink/20">
+              {routes.map((r) => (
+                <div key={r.from} className="border-t border-ink/20 py-4">
+                  <dt className="text-lg font-semibold">{r.from}</dt>
+                  <dd className="text-muted">{r.how}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        </Reveal>
+          <div>
+            <MapEmbed
+              src={embedUrl(locale)}
+              title={m("title")}
+              showLabel={m("show")}
+              note={m("note")}
+              preview={(["winter", "summer"] as const).map((s) => {
+                const p = photo(s === "winter" ? "forest-aerial" : "river-aerial");
+                return <Image key={s} data-variant={s} src={p.src} alt="" fill sizes="(min-width: 1024px) 46vw, 92vw" className="object-cover" />;
+              })}
+            />
+            <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+              <span className="text-muted tabular-nums">{coordsLabel}</span>
+              <a href={directionsUrl} target="_blank" rel="noopener noreferrer" className="link">{m("directions")}</a>
+              <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="link">{m("open")}</a>
+            </p>
+          </div>
+        </div>
       </section>
     </main>
   );

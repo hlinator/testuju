@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Outdoor activities in Lapland",
-    "description": "Small-group outdoor activities on Aavasaksa hill in Finnish Lapland — northern lights, snowshoeing and sauna in winter, canoeing and midnight-sun hikes in summer."
+    "description": "Guided outdoor trips on Aavasaksa hill in Finnish Lapland, eight guests at most. Northern lights, snowshoes and sauna in winter, canoes and midnight-sun hikes in summer."
   },
   "season": {
     "label": "Season",
@@ -9,10 +9,8 @@
     "summer": "Summer",
     "page": {
       "winter": {
-        "eyebrow": "December – March",
-        "title": "Winter",
-        "script": "in blue and silver",
-        "lead": "Short blue days, long starry nights and snow so dry it squeaks. Winter at Aavasaksa is quiet, cold and unexpectedly bright — when the aurora comes, the whole forest glows green.",
+        "title": "Winter on the hill",
+        "lead": "It is dark, it is cold, and the snow is so dry it squeaks. In December the sun shows up for less than three hours. The rest of the day is blue, and on a clear night it is sometimes green.",
         "facts": [
           {
             "k": "−12 °C",
@@ -34,17 +32,18 @@
         "bring": [
           "Wool base layers (top and bottom)",
           "Fleece or down mid-layer",
-          "Windproof outer layer — we lend overalls",
+          "Wind-proof outer layer (we lend overalls)",
           "Warm hat, neck gaiter, mittens",
           "Thick wool socks",
           "Lip balm and moisturiser"
-        ]
+        ],
+        "months": "November to April",
+        "activities": "Winter trips",
+        "book": "Book a winter trip"
       },
       "summer": {
-        "eyebrow": "June – September",
-        "title": "Summer",
-        "script": "under a sun that stays",
-        "lead": "From early June to mid-July the sun simply doesn’t set. The river is high and clear, the bogs are full of cloudberries and the evenings go on forever.",
+        "title": "Summer by the river",
+        "lead": "From 8 June to early July the sun doesn’t set at all. You can paddle after supper, hike at midnight and pick cloudberries in August. You may forget to sleep. Most people do.",
         "facts": [
           {
             "k": "+18 °C",
@@ -70,12 +69,14 @@
           "Mosquito repellent (we have spare)",
           "Swimwear",
           "Sunglasses and sleep mask"
-        ]
+        ],
+        "months": "June to September",
+        "activities": "Summer trips",
+        "book": "Book a summer trip"
       }
     },
-    "activities": "Activities this season",
     "bringTitle": "What to pack",
-    "faqTitle": "Seasonal questions"
+    "faqTitle": "Asked before every trip"
   },
   "nav": {
     "main": "Main",
@@ -86,165 +87,93 @@
     "gallery": "Gallery",
     "faq": "FAQ",
     "contact": "Contact",
-    "book": "Book your adventure",
+    "book": "Book a trip",
     "menu": "Menu",
     "close": "Close menu",
     "language": "Language",
     "home": "Home"
   },
   "footer": {
-    "lead": "Small-group outdoor adventures on the banks of the Tornio river — in snow, and under the midnight sun.",
+    "lead": "Guided trips on Aavasaksa hill and the Tornio river. Eight guests at most, all year round.",
     "explore": "Explore",
     "visit": "Visit us",
-    "follow": "Follow",
-    "partners": "Trusted partners",
     "credits": "Photo credits",
-    "privacy": "Privacy",
-    "terms": "Booking terms",
-    "project": "A {parent} project",
-    "whatsapp": "Chat with us on WhatsApp",
-    "season": "Open all year · Tue–Sat 9:00–18:00"
+    "terms": "Booking and cancellation",
+    "project": "Part of {parent}",
+    "whatsapp": "Write to us on WhatsApp"
   },
   "hero": {
-    "eyebrow": "Aavasaksa · Lapland · Finland",
     "winter": {
-      "title": "Explore Lapland.",
-      "script": "your way.",
-      "lead": "Snowshoe trails, northern lights and fire-lit evenings in small groups — on the banks of the Tornio river."
+      "title": "It gets dark early.",
+      "lead": "Snowshoes, northern lights and sauna on Aavasaksa hill in Finnish Lapland. Eight guests at most, and a guide who lives here.",
+      "second": "We go out anyway."
     },
     "summer": {
-      "title": "Feel the midnight sun.",
-      "script": "endless days.",
-      "lead": "Canoes, campfires and hikes under a sun that never sets — on the banks of the Tornio river."
+      "title": "The sun stays up.",
+      "lead": "Canoes, campfires and midnight hikes on Aavasaksa hill in Finnish Lapland. Eight guests at most, and a guide who lives here.",
+      "second": "So do we."
     },
-    "discover": "Discover activities",
-    "book": "Book",
-    "scroll": "Scroll"
+    "discover": "See the trips",
+    "book": "Book a trip"
   },
   "home": {
-    "intro": {
-      "eyebrow": "Who we are",
-      "text": "We are a small team from the Tornio river valley. We take you out in small groups — never more than eight — to the forests, rivers and hills we grew up in. No queues, no rush. Just snow that squeaks underfoot, a fire that smells of birch, and a sky that does whatever it wants.",
-      "sign": "See you by the fire",
-      "signName": "the Portimo Wild team"
+    "activities": {
+      "winter": "What we do in winter",
+      "summer": "What we do in summer",
+      "all": "All thirteen trips"
     },
-    "seasons": {
-      "eyebrow": "Two seasons, one place",
-      "title": "Lapland changes completely twice a year.",
+    "light": {
+      "title": "Pick your light first, then your trip.",
+      "lead": "This is a full year on Aavasaksa, midnight to midnight. In December the sun is up for less than three hours. In June it doesn’t go down.",
       "winter": {
-        "name": "Winter",
-        "pitch": "Blue days, aurora nights and snow up to your knees.",
-        "link": "Explore winter",
-        "months": "November – April",
-        "facts": {
-          "light": {
-            "label": "Daylight in December",
-            "value": "≈ 3 h"
-          },
-          "temp": {
-            "label": "Typical day",
-            "value": "−5 to −25 °C"
-          },
-          "snow": {
-            "label": "Snow on the ground",
-            "value": "6 months"
-          }
-        }
+        "months": "November to April",
+        "text": "The river freezes into a road. We cross it by kicksled, fish through it and swim in a hole cut into it.",
+        "link": "All winter trips"
       },
       "summer": {
-        "name": "Summer",
-        "pitch": "Nights without darkness, a wild river and berries everywhere.",
-        "link": "Explore summer",
-        "months": "June – September",
-        "facts": {
-          "light": {
-            "label": "Daylight in June",
-            "value": "24 h"
-          },
-          "temp": {
-            "label": "Typical day",
-            "value": "+12 to +25 °C"
-          },
-          "snow": {
-            "label": "Midnight sun on Aavasaksa",
-            "value": "≈ 1 month"
-          }
-        }
-      },
-      "lead": "The same river, the same hills — two completely different worlds. Half the year the Tornio freezes into a white road under the aurora; the other half it runs gold under a sun that barely sets.",
-      "seam": "Same river",
-      "tripsLabel": "Signature trips"
-    },
-    "rail": {
-      "eyebrow": "This season",
-      "title": "Pick your adventure",
-      "all": "All activities",
-      "from": "from",
-      "minutes": "{h} h",
-      "hoursMin": "{h} h {m} min"
-    },
-    "interlude": {
-      "winter": "The forest is quietest at −20 °C.",
-      "summer": "At midnight, the river turns to gold."
-    },
-    "why": {
-      "eyebrow": "Why travel with us",
-      "items": {
-        "guided": "Local guides",
-        "small": "Max 8 per group",
-        "dogs": "Dog-friendly",
-        "allyear": "All year round",
-        "authentic": "Authentic Lapland",
-        "eco": "Leave no trace"
+        "months": "June to September",
+        "text": "The same river, now moving. We paddle it, eat beside it and pick berries in the forest behind it.",
+        "link": "All summer trips"
       }
     },
+    "company": {
+      "title": "Small groups, so you hear the forest.",
+      "text": "We grew up between these hills and still live here. We know which bay freezes first, where the sky clears and when it is time to turn back for coffee.",
+      "facts": [
+        "At most eight guests with one guide",
+        "Overalls, boots and mittens on loan in winter",
+        "Free cancellation up to 48 hours before",
+        "Guides speak English, Finnish and German"
+      ],
+      "more": "Meet the guides"
+    },
     "place": {
-      "eyebrow": "The place",
-      "title": "Aavasaksa & the Tornio river",
-      "text": "Aavasaksa hill rises 242 metres above the widest wild river in Europe. Travellers have climbed it since the 1600s to see the midnight sun, and scientists used its summit to measure the shape of the Earth — today part of the UNESCO Struve Geodetic Arc. Sweden is on the other bank.",
-      "facts": {
-        "arc": "UNESCO Struve Arc",
-        "circle": "15 km to the Arctic Circle",
-        "border": "Border river with Sweden"
-      },
-      "hill": "Aavasaksa hill · 242 m",
+      "title": "Aavasaksa and the Tornio river",
+      "text": "The hill is 242 metres high, which counts as tall around here. People have climbed it since the 1600s to see the midnight sun, and scientists used the summit to measure the shape of the Earth. The Arctic Circle is 19 km north. Sweden is across the river.",
       "openMap": "Open in Google Maps"
     },
     "reviews": {
-      "eyebrow": "Guests say",
-      "title": "Small groups, big memories."
+      "title": "What guests say",
+      "sample": "Example quotes until our first season’s reviews are in.",
+      "quote": "“{text}”"
     },
     "faq": {
-      "eyebrow": "Good to know",
-      "title": "Questions before you come",
+      "title": "Before you pack",
       "more": "All questions"
     },
     "cta": {
-      "script": "Let’s create unforgettable memories together",
-      "book": "Book your adventure",
-      "contact": "Ask us anything"
-    }
-  },
-  "sky": {
-    "title": "Right now in Aavasaksa",
-    "daylight": "Daylight today",
-    "polarDay": "Sun never sets",
-    "polarNight": "Polar night",
-    "aurora": "Aurora chance tonight",
-    "chance": {
-      "low": "Low",
-      "moderate": "Moderate",
-      "high": "High"
+      "title": "Pick a day. We’ll bring the coffee.",
+      "book": "Book a trip",
+      "contact": "Ask us something"
     }
   },
   "activities": {
     "meta": {
       "title": "Activities",
-      "description": "Small-group outdoor activities in Lapland — winter and summer, from snowshoeing and northern lights to canoeing and wilderness sauna."
+      "description": "Thirteen guided trips in Lapland for eight guests at most, from snowshoes and northern lights to canoes and wood-fired sauna."
     },
-    "eyebrow": "All activities",
-    "title": "Thirteen ways to be outside.",
-    "lead": "Every activity is guided, in groups of eight or fewer, and starts within fifteen minutes of Aavasaksa.",
+    "title": "Thirteen ways to be outside",
+    "lead": "Every trip has a guide, a group of eight at most, and a start within fifteen minutes of Aavasaksa.",
     "filters": {
       "label": "Filter activities",
       "season": "Season",
@@ -282,24 +211,24 @@
     "bring": "What to bring",
     "itinerary": "How it goes",
     "meeting": "Meeting point",
-    "related": "You might also like",
+    "related": "Similar trips",
     "book": "Book",
-    "bookThis": "Book this activity",
+    "bookThis": "Book this trip",
     "perPerson": "per adult",
-    "view": "View activity",
     "dogFriendly": "Dog-friendly",
     "seasons": {
       "winter": "Winter",
       "summer": "Summer"
-    }
+    },
+    "allYear": "All year",
+    "cancelNote": "Free cancellation up to 48 hours before the start."
   },
   "book": {
     "meta": {
-      "title": "Book an activity",
-      "description": "Choose an activity, a date and your group — confirm in a minute."
+      "title": "Book a trip",
+      "description": "Choose a trip, a day and your group. It takes about a minute."
     },
-    "eyebrow": "Booking",
-    "title": "Plan your day outside.",
+    "title": "Book a trip",
     "steps": {
       "1": "Activity",
       "2": "Date & time",
@@ -311,13 +240,12 @@
     "back": "Back",
     "next": "Continue",
     "errors": {
-      "unknown-activity": "We couldn’t find that activity — please choose one below.",
-      "invalid-date": "That date or time isn’t available any more — please pick another.",
+      "unknown-activity": "We couldn’t find that trip. Please choose one below.",
+      "invalid-date": "That day or time is no longer free. Please pick another.",
       "invalid-guests": "Please check the number of guests for this activity."
     },
     "activity": {
-      "title": "Which activity?",
-      "choose": "Choose"
+      "title": "Which activity?"
     },
     "date": {
       "title": "Pick a day",
@@ -325,7 +253,7 @@
       "next": "Next month",
       "available": "Available",
       "unavailable": "Not available",
-      "none": "No dates this month — try the next one.",
+      "none": "No free days this month. Try the next one.",
       "times": "Start time",
       "spots": "{n, plural, =0 {Fully booked} one {# spot left} other {# spots left}}",
       "pickDay": "Choose a day to see start times."
@@ -382,19 +310,18 @@
       "total": "Total",
       "policy": "Free cancellation up to 48 h before the start.",
       "confirm": "Confirm booking",
-      "demo": "Demo — no payment is taken.",
-      "edit": "Edit"
+      "demo": "This is a demo. Nothing is booked and no payment is taken."
     },
     "confirmed": {
-      "eyebrow": "Booking confirmed",
       "title": "See you out there.",
-      "script": "Kiitos!",
       "ref": "Booking reference",
       "ics": "Add to calendar",
       "home": "Back to home",
       "sent": "A confirmation would be sent to {email}.",
       "missing": "We couldn’t read this booking.",
-      "start": "Start a new booking"
+      "start": "Start a new booking",
+      "pageTitle": "Booking confirmed",
+      "lead": "Thank you. Sleep well, eat breakfast and leave the rest to us."
     }
   },
   "about": {
@@ -402,15 +329,13 @@
       "title": "About us",
       "description": "A small team of local guides from the Tornio river valley, part of the Santa Claus Station family."
     },
-    "eyebrow": "About us",
-    "title": "Locals, not a tour factory.",
-    "script": "since the first snow",
+    "title": "We live here. Come and see.",
     "story": [
       "Portimo Wild grew out of the Santa Claus Station on Aavasaksa hill. For years our guests asked the same question: what is it like up here when there are no reindeer sleighs and no Christmas lights?",
-      "So we started taking them out — snowshoeing in January, paddling in July, picking cloudberries in August. A few friends at first, then families, then people who came back every year. In 2026 it became its own small company, with the same hill as home."
+      "So we started taking them out: snowshoeing in January, paddling in July, picking cloudberries in August. A few friends at first, then families, then people who came back every year. In 2026 it became its own small company, with the same hill as home."
     ],
     "teamTitle": "Your guides",
-    "valuesTitle": "What we stand for",
+    "valuesTitle": "How we work",
     "values": [
       {
         "k": "Small groups",
@@ -430,15 +355,17 @@
       }
     ],
     "placeTitle": "The hill we call home",
-    "placeText": "Aavasaksa is one of Finland’s national landscapes: a 242-metre hill above the widest wild river in Europe, with Sweden on the other bank. Its summit is a station of the UNESCO Struve Geodetic Arc, and the Arctic Circle lies just 15 km north."
+    "placeText": "Aavasaksa is one of Finland’s national landscapes, a 242-metre hill above one of Europe’s last big undammed rivers. The summit is a station of the UNESCO Struve Geodetic Arc, and the Arctic Circle lies 19 km north.",
+    "lead": "Portimo Wild is a handful of guides from the Tornio river valley who would be outside in any case.",
+    "storyTitle": "How it started",
+    "cta": "See the trips"
   },
   "gallery": {
     "meta": {
       "title": "Gallery",
       "description": "Winter and summer moments from Aavasaksa and the Tornio river valley."
     },
-    "eyebrow": "Gallery",
-    "title": "Twelve months, one valley.",
+    "title": "Twelve months, one valley",
     "filter": "Show",
     "all": "All",
     "close": "Close",
@@ -453,11 +380,10 @@
       "title": "FAQ",
       "description": "Everything about booking, clothing, dogs, kids, getting here and the weather in Lapland."
     },
-    "eyebrow": "Good to know",
-    "title": "Questions before you come.",
+    "title": "Questions and answers",
     "search": "Search questions",
     "placeholder": "Try “dog”, “cold” or “cancel”",
-    "none": "No questions match “{q}”. Write to us — we answer within a day.",
+    "none": "Nothing matches “{q}”. Write to us and we’ll answer within a day.",
     "groups": {
       "booking": "Booking & cancellation",
       "gear": "Clothing & gear",
@@ -470,11 +396,10 @@
   "contact": {
     "meta": {
       "title": "Contact",
-      "description": "Write to us, call or come by — Aavasaksa, Ylitornio, Finnish Lapland."
+      "description": "Write to us, call or come by. Aavasaksa, Ylitornio, Finnish Lapland."
     },
-    "eyebrow": "Contact",
-    "title": "Say hello.",
-    "lead": "Questions, private groups, special wishes — we answer every message within one day.",
+    "title": "Write, call or come by",
+    "lead": "Questions, private groups, odd requests. We answer every message within a day.",
     "form": {
       "name": "Name",
       "email": "Email",
@@ -494,7 +419,7 @@
         "email": "Please enter a valid email address.",
         "message": "Please write at least a few words."
       },
-      "demo": "Demo form — nothing is sent."
+      "demo": "This is a demo form. Nothing is sent."
     },
     "details": "Reach us",
     "phone": "Phone",
@@ -517,35 +442,53 @@
       },
       {
         "from": "No car?",
-        "how": "We pick you up — add a private transfer when booking"
+        "how": "We pick you up. Add a private transfer when you book."
       }
     ],
     "map": {
       "title": "Map: Aavasaksa, Ylitornio",
       "show": "Show map",
-      "note": "Loads Google Maps — Google may set cookies.",
+      "note": "The map comes from Google, which may set cookies.",
       "directions": "Get directions",
       "open": "Open in Google Maps"
-    }
+    },
+    "hoursLabel": "Open"
   },
   "credits": {
     "meta": {
       "title": "Photo credits"
     },
-    "eyebrow": "Credits",
     "title": "Photo credits",
-    "lead": "All photos are from Unsplash, used under the Unsplash License. Thank you to the photographers."
+    "lead": "All photos come from Unsplash and are used under its licence. Thank you to the photographers."
   },
   "notFound": {
-    "title": "You wandered off the trail.",
-    "text": "This page doesn’t exist — or the snow covered it. Let’s get you back.",
+    "title": "You’ve wandered off the trail",
+    "text": "There is no page here. Or there is, and it’s under the snow.",
     "home": "Back to the start",
     "activities": "See activities"
   },
   "error": {
-    "title": "Something went wrong on the trail.",
-    "text": "This page hit an unexpected problem. Try again, or head back to the start.",
+    "title": "Something broke",
+    "text": "The page didn’t load properly. Try again, or go back to the start.",
     "retry": "Try again",
     "home": "Back to home"
+  },
+  "light": {
+    "now": "Aavasaksa now",
+    "daylight": "Daylight",
+    "dark": "Dark enough for aurora",
+    "noDark": "Not tonight, too light",
+    "allDay": "All 24 hours",
+    "sunUp": "Sun above the horizon",
+    "neverSets": "Doesn’t set",
+    "slider": "Day of the year",
+    "hint": "Drag across the chart to pick a day.",
+    "table": "Daylight on the 21st of each month at Aavasaksa",
+    "legend": {
+      "sun": "Sun is up",
+      "blue": "Blue light",
+      "dark": "Dark"
+    },
+    "daylightToday": "Daylight today"
   }
 }

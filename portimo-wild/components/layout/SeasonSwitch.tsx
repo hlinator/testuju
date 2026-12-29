@@ -1,17 +1,27 @@
 "use client";
 import { useRef, type KeyboardEvent } from "react";
 import { useTranslations } from "next-intl";
+import { usePathname, useRouter } from "@/i18n/navigation";
 import { useSeason } from "@/lib/use-season";
-import type { Season } from "@/lib/season";
+import { SEASONS, type Season } from "@/lib/season";
 import { Snowflake } from "@/components/brand/icons/Snowflake";
 import { Sun } from "@/components/brand/icons/Sun";
 
-export function SeasonSwitch({ className = "" }: { className?: string }) {
+/** Words from `sm` up, icons on phones. On /winter and /summer it moves between the two pages. */
+export function SeasonSwitch({ words = false }: { words?: boolean }) {
   const t = useTranslations("season");
-  const { season, setSeason } = useSeason();
+  const { season: stored, setSeason } = useSeason();
+  const pathname = usePathname();
+  const router = useRouter();
   const refs = useRef<Record<Season, HTMLButtonElement | null>>({ winter: null, summer: null });
+  const onSeasonPage = pathname === "/winter" || pathname === "/summer";
+  const season: Season = onSeasonPage ? (pathname.slice(1) as Season) : stored;
 
   const pick = (s: Season) => {
+    if (onSeasonPage) {
+      if (s !== season) router.push(`/${s}`);
+      return;
+    }
     const r = refs.current[s]?.getBoundingClientRect();
     setSeason(s, r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : undefined);
   };
@@ -24,17 +34,8 @@ export function SeasonSwitch({ className = "" }: { className?: string }) {
   };
 
   return (
-    <div
-      role="radiogroup"
-      aria-label={t("label")}
-      onKeyDown={onKey}
-      className={`relative inline-flex items-center rounded-full border border-snow/15 p-0.5 ${className}`}
-    >
-      <span
-        aria-hidden
-        className="absolute top-0.5 bottom-0.5 left-0.5 w-[calc(50%-2px)] rounded-full bg-snow/10 transition-transform duration-500 ease-[var(--ease-out)] in-data-[season=summer]:translate-x-full"
-      />
-      {(["winter", "summer"] as const).map((s) => (
+    <div role="radiogroup" aria-label={t("label")} onKeyDown={onKey} className="inline-flex rounded-sm border-[1.5px] border-ink/40 p-[3px]">
+      {SEASONS.map((s) => (
         <button
           key={s}
           ref={(el) => {
@@ -46,12 +47,10 @@ export function SeasonSwitch({ className = "" }: { className?: string }) {
           tabIndex={season === s ? 0 : -1}
           onClick={() => pick(s)}
           data-season-option={s}
-          className={`relative z-10 grid size-8 place-items-center rounded-full transition-colors ${
-            season === s ? (s === "winter" ? "text-aurora" : "text-sun") : "text-mist hover:text-snow"
-          }`}
+          className={`grid min-h-9 min-w-10 place-items-center rounded-[2px] px-2.5 text-base leading-none transition-colors ${season === s ? "bg-ink font-semibold text-bg in-[.on-photo]:text-[#12243a]" : "hover:bg-ink/15"}`}
         >
-          {s === "winter" ? <Snowflake size={18} /> : <Sun size={18} />}
-          <span className="sr-only">{t(s)}</span>
+          <span className={words ? "hidden" : "sm:hidden"}>{s === "winter" ? <Snowflake size={20} strokeWidth={1.6} /> : <Sun size={20} strokeWidth={1.6} />}</span>
+          <span className={words ? "" : "sr-only sm:not-sr-only"}>{t(s)}</span>
         </button>
       ))}
     </div>

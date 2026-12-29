@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Ulkoaktiviteetteja Lapissa",
-    "description": "Pienryhmien luontoaktiviteetteja Aavasaksalla Lapissa — talvella revontulia, lumikenkäilyä ja saunaa, kesällä melontaa ja yöttömän yön vaelluksia."
+    "description": "Opastettuja retkiä Aavasaksalla Lapissa, enintään kahdeksan hengen ryhmissä. Talvella revontulia, lumikenkäilyä ja saunaa, kesällä melontaa ja vaelluksia yöttömässä yössä."
   },
   "season": {
     "label": "Vuodenaika",
@@ -9,10 +9,8 @@
     "summer": "Kesä",
     "page": {
       "winter": {
-        "eyebrow": "Joulukuu – maaliskuu",
-        "title": "Talvi",
-        "script": "sinistä ja hopeaa",
-        "lead": "Lyhyet siniset päivät, pitkät tähtiset yöt ja niin kuiva lumi, että se narskuu. Aavasaksan talvi on hiljainen, kylmä ja yllättävän valoisa — kun revontulet syttyvät, koko metsä hehkuu vihreänä.",
+        "title": "Talvi vaaralla",
+        "lead": "On pimeää, on kylmää, ja lumi on niin kuivaa, että se narskuu. Joulukuussa aurinko näyttäytyy alle kolmeksi tunniksi. Muu päivä on sininen, ja kirkas yö joskus vihreä.",
         "facts": [
           {
             "k": "−12 °C",
@@ -34,17 +32,18 @@
         "bring": [
           "Villaiset aluskerrastot",
           "Fleece- tai untuvavälikerros",
-          "Tuulenpitävä päällyskerros — lainaamme haalarit",
+          "Tuulenpitävä päällyskerros (lainaamme haalarit)",
           "Lämmin pipo, kauluri ja lapaset",
           "Paksut villasukat",
           "Huulirasva ja rasvainen voide"
-        ]
+        ],
+        "months": "Marraskuusta huhtikuuhun",
+        "activities": "Talven retket",
+        "book": "Varaa talviretki"
       },
       "summer": {
-        "eyebrow": "Kesäkuu – syyskuu",
-        "title": "Kesä",
-        "script": "auringon alla, joka ei laske",
-        "lead": "Kesäkuun alusta heinäkuun puoliväliin aurinko ei yksinkertaisesti laske. Joki on korkealla ja kirkas, suot täynnä hilloja ja illat jatkuvat loputtomiin.",
+        "title": "Kesä joella",
+        "lead": "Kesäkuun 8. päivästä heinäkuun alkuun aurinko ei laske ollenkaan. Voit meloa iltapalan jälkeen, vaeltaa keskiyöllä ja poimia hilloja elokuussa. Nukkuminen saattaa unohtua. Niin käy useimmille.",
         "facts": [
           {
             "k": "+18 °C",
@@ -70,12 +69,14 @@
           "Hyttyskarkote (meiltä löytyy lisää)",
           "Uima-asu",
           "Aurinkolasit ja unimaski"
-        ]
+        ],
+        "months": "Kesäkuusta syyskuuhun",
+        "activities": "Kesän retket",
+        "book": "Varaa kesäretki"
       }
     },
-    "activities": "Tämän kauden aktiviteetit",
     "bringTitle": "Mitä pakata",
-    "faqTitle": "Kauden kysymyksiä"
+    "faqTitle": "Tätä kysytään aina"
   },
   "nav": {
     "main": "Päävalikko",
@@ -86,164 +87,92 @@
     "gallery": "Galleria",
     "faq": "UKK",
     "contact": "Yhteystiedot",
-    "book": "Varaa seikkailu",
+    "book": "Varaa retki",
     "menu": "Valikko",
     "close": "Sulje valikko",
     "language": "Kieli",
     "home": "Etusivu"
   },
   "footer": {
-    "lead": "Pienryhmien ulkoiluseikkailuja Tornionjoen rannalla — lumessa ja yöttömän yön valossa.",
+    "lead": "Opastettuja retkiä Aavasaksalla ja Tornionjoella. Enintään kahdeksan vierasta, ympäri vuoden.",
     "explore": "Tutustu",
     "visit": "Käy luonamme",
-    "follow": "Seuraa",
-    "partners": "Kumppanimme",
     "credits": "Kuvien tekijät",
-    "privacy": "Tietosuoja",
-    "terms": "Varausehdot",
-    "project": "{parent} -projekti",
-    "whatsapp": "Kirjoita meille WhatsAppissa",
-    "season": "Avoinna ympäri vuoden · ti–la 9.00–18.00"
+    "terms": "Varaaminen ja peruminen",
+    "project": "Osa: {parent}",
+    "whatsapp": "Kirjoita meille WhatsAppissa"
   },
   "hero": {
-    "eyebrow": "Aavasaksa · Lappi · Suomi",
     "winter": {
-      "title": "Koe Lappi.",
-      "script": "omalla tavallasi.",
-      "lead": "Lumikenkäpolkuja, revontulia ja nuotioiltoja pienissä ryhmissä — Tornionjoen rannalla."
+      "title": "Pimeä tulee aikaisin.",
+      "lead": "Lumikenkiä, revontulia ja saunaa Aavasaksalla Lapissa. Enintään kahdeksan vierasta ja opas, joka asuu täällä.",
+      "second": "Me lähdemme silti ulos."
     },
     "summer": {
-      "title": "Tunne yötön yö.",
-      "script": "loputtomat päivät.",
-      "lead": "Kanootteja, nuotioita ja vaelluksia auringon alla, joka ei koskaan laske — Tornionjoen rannalla."
+      "title": "Aurinko valvoo.",
+      "lead": "Kanootteja, nuotioita ja keskiyön vaelluksia Aavasaksalla Lapissa. Enintään kahdeksan vierasta ja opas, joka asuu täällä.",
+      "second": "Niin mekin."
     },
-    "discover": "Tutustu aktiviteetteihin",
-    "book": "Varaa",
-    "scroll": "Vieritä"
+    "discover": "Katso retket",
+    "book": "Varaa retki"
   },
   "home": {
-    "intro": {
-      "eyebrow": "Keitä olemme",
-      "text": "Olemme pieni porukka Tornionjokilaaksosta. Viemme sinut pienissä ryhmissä — korkeintaan kahdeksan hengen — niihin metsiin, jokiin ja vaaroihin, joissa olemme kasvaneet. Ei jonoja, ei kiirettä. Vain jalkojen alla narskuva lumi, koivulta tuoksuva nuotio ja taivas, joka tekee mitä haluaa.",
-      "sign": "Nähdään nuotiolla",
-      "signName": "Portimo Wildin väki"
+    "activities": {
+      "winter": "Mitä teemme talvella",
+      "summer": "Mitä teemme kesällä",
+      "all": "Kaikki kolmetoista retkeä"
     },
-    "seasons": {
-      "eyebrow": "Kaksi vuodenaikaa, yksi paikka",
-      "title": "Lappi muuttuu kokonaan kahdesti vuodessa.",
+    "light": {
+      "title": "Valitse ensin valo, sitten retki.",
+      "lead": "Tässä on Aavasaksan koko vuosi keskiyöstä keskiyöhön. Joulukuussa aurinko on ylhäällä alle kolme tuntia. Kesäkuussa se ei laske.",
       "winter": {
-        "name": "Talvi",
-        "pitch": "Sinisiä päiviä, revontuliöitä ja lunta polviin asti.",
-        "link": "Tutustu talveen",
-        "months": "marraskuu – huhtikuu",
-        "facts": {
-          "light": {
-            "label": "Päivänvaloa joulukuussa",
-            "value": "≈ 3 h"
-          },
-          "temp": {
-            "label": "Tavallinen päivä",
-            "value": "−5 … −25 °C"
-          },
-          "snow": {
-            "label": "Lumipeite",
-            "value": "6 kuukautta"
-          }
-        }
+        "months": "Marraskuusta huhtikuuhun",
+        "text": "Joki jäätyy tieksi. Ylitämme sen potkukelkalla, kalastamme sen läpi ja uimme siihen sahatussa avannossa.",
+        "link": "Kaikki talviretket"
       },
       "summer": {
-        "name": "Kesä",
-        "pitch": "Öitä ilman pimeää, villi joki ja marjoja kaikkialla.",
-        "link": "Tutustu kesään",
-        "months": "kesäkuu – syyskuu",
-        "facts": {
-          "light": {
-            "label": "Päivänvaloa kesäkuussa",
-            "value": "24 h"
-          },
-          "temp": {
-            "label": "Tavallinen päivä",
-            "value": "+12 … +25 °C"
-          },
-          "snow": {
-            "label": "Yötön yö Aavasaksalla",
-            "value": "≈ 1 kuukausi"
-          }
-        }
-      },
-      "lead": "Sama joki, samat vaarat — kaksi täysin eri maailmaa. Puolet vuodesta Tornionjoki jäätyy valkoiseksi tieksi revontulten alle, toisen puolen se virtaa kultaisena auringon alla, joka tuskin laskee.",
-      "seam": "Sama joki",
-      "tripsLabel": "Suosituimmat retket"
-    },
-    "rail": {
-      "eyebrow": "Tällä kaudella",
-      "title": "Valitse seikkailusi",
-      "all": "Kaikki aktiviteetit",
-      "from": "alk.",
-      "minutes": "{h} h",
-      "hoursMin": "{h} h {m} min"
-    },
-    "interlude": {
-      "winter": "Metsä on hiljaisimmillaan −20 asteessa.",
-      "summer": "Keskiyöllä joki muuttuu kullaksi."
-    },
-    "why": {
-      "eyebrow": "Miksi meidän kanssamme",
-      "items": {
-        "guided": "Paikalliset oppaat",
-        "small": "Enintään 8 / ryhmä",
-        "dogs": "Koirat tervetulleita",
-        "allyear": "Ympäri vuoden",
-        "authentic": "Aitoa Lappia",
-        "eco": "Ei jälkiä luontoon"
+        "months": "Kesäkuusta syyskuuhun",
+        "text": "Sama joki, nyt liikkeessä. Melomme sitä, syömme sen rannalla ja poimimme marjoja sen takana metsässä.",
+        "link": "Kaikki kesäretket"
       }
     },
+    "company": {
+      "title": "Pienet ryhmät, jotta metsä kuuluu.",
+      "text": "Olemme kasvaneet näiden vaarojen välissä ja asumme täällä yhä. Tiedämme, mikä lahti jäätyy ensin, missä taivas selkenee ja milloin on aika kääntyä kahville.",
+      "facts": [
+        "Enintään kahdeksan vierasta opasta kohti",
+        "Talvella haalarit, kengät ja rukkaset lainaksi",
+        "Maksuton peruutus 48 tuntia ennen",
+        "Oppaat puhuvat suomea, englantia ja saksaa"
+      ],
+      "more": "Tutustu oppaisiin"
+    },
     "place": {
-      "eyebrow": "Paikka",
       "title": "Aavasaksa ja Tornionjoki",
-      "text": "Aavasaksan vaara kohoaa 242 metrin korkeuteen Euroopan leveimmän vapaana virtaavan joen yllä. Matkailijat ovat kiivenneet sinne katsomaan yötöntä yötä 1600-luvulta asti, ja tiedemiehet mittasivat huipulta maapallon muotoa — nykyään se on osa Unescon Struven ketjua. Joen toisella puolella on Ruotsi.",
-      "facts": {
-        "arc": "Unescon Struven ketju",
-        "circle": "15 km napapiirille",
-        "border": "Rajajoki Ruotsin kanssa"
-      },
-      "hill": "Aavasaksan vaara · 242 m",
+      "text": "Vaara on 242 metriä korkea, mikä on täälläpäin paljon. Yötöntä yötä on kiivetty katsomaan 1600-luvulta asti, ja tiedemiehet mittasivat huipulta maapallon muotoa. Napapiirille on 19 kilometriä pohjoiseen. Ruotsi on joen toisella puolella.",
       "openMap": "Avaa Google Mapsissa"
     },
     "reviews": {
-      "eyebrow": "Vieraat kertovat",
-      "title": "Pienet ryhmät, suuret muistot."
+      "title": "Mitä vieraat sanovat",
+      "sample": "Esimerkkilainauksia, kunnes ensimmäisen kauden arviot ovat tulleet.",
+      "quote": "”{text}”"
     },
     "faq": {
-      "eyebrow": "Hyvä tietää",
-      "title": "Kysymyksiä ennen tuloa",
+      "title": "Ennen kuin pakkaat",
       "more": "Kaikki kysymykset"
     },
     "cta": {
-      "script": "Luodaan yhdessä unohtumattomia muistoja",
-      "book": "Varaa seikkailusi",
-      "contact": "Kysy meiltä mitä vain"
-    }
-  },
-  "sky": {
-    "title": "Nyt Aavasaksalla",
-    "daylight": "Päivän pituus",
-    "polarDay": "Aurinko ei laske",
-    "polarNight": "Kaamos",
-    "aurora": "Revontulten todennäköisyys",
-    "chance": {
-      "low": "Pieni",
-      "moderate": "Kohtalainen",
-      "high": "Suuri"
+      "title": "Valitse päivä. Me tuomme kahvit.",
+      "book": "Varaa retki",
+      "contact": "Kysy meiltä"
     }
   },
   "activities": {
     "meta": {
       "title": "Aktiviteetit",
-      "description": "Pienryhmien luontoaktiviteetteja Lapissa — talvella ja kesällä, lumikenkäilystä ja revontulista melontaan ja erämaasaunaan."
+      "description": "Kolmetoista opastettua retkeä Lapissa, enintään kahdeksan vierasta. Lumikenkiä, revontulia, melontaa ja puusaunaa."
     },
-    "eyebrow": "Kaikki aktiviteetit",
-    "title": "Kolmetoista tapaa olla ulkona.",
+    "title": "Kolmetoista tapaa olla ulkona",
     "lead": "Jokaisella retkellä on opas, ryhmässä on korkeintaan kahdeksan henkeä, ja lähtö on vartin päässä Aavasaksalta.",
     "filters": {
       "label": "Suodata aktiviteetteja",
@@ -282,24 +211,24 @@
     "bring": "Ota mukaan",
     "itinerary": "Näin retki etenee",
     "meeting": "Lähtöpaikka",
-    "related": "Saattaisit pitää myös näistä",
+    "related": "Samanlaisia retkiä",
     "book": "Varaa",
     "bookThis": "Varaa tämä retki",
     "perPerson": "aikuiselta",
-    "view": "Katso retki",
     "dogFriendly": "Koirat tervetulleita",
     "seasons": {
       "winter": "Talvi",
       "summer": "Kesä"
-    }
+    },
+    "allYear": "Ympäri vuoden",
+    "cancelNote": "Maksuton peruutus 48 tuntia ennen lähtöä."
   },
   "book": {
     "meta": {
-      "title": "Varaa aktiviteetti",
-      "description": "Valitse aktiviteetti, päivä ja ryhmä — vahvistus minuutissa."
+      "title": "Varaa retki",
+      "description": "Valitse retki, päivä ja ryhmä. Aikaa menee noin minuutti."
     },
-    "eyebrow": "Varaus",
-    "title": "Suunnittele päiväsi ulkona.",
+    "title": "Varaa retki",
     "steps": {
       "1": "Aktiviteetti",
       "2": "Päivä ja aika",
@@ -311,13 +240,12 @@
     "back": "Takaisin",
     "next": "Jatka",
     "errors": {
-      "unknown-activity": "Emme löytäneet tätä aktiviteettia — valitse alta.",
-      "invalid-date": "Päivä tai kellonaika ei ole enää vapaana — valitse toinen.",
+      "unknown-activity": "Emme löytäneet tätä retkeä. Valitse yksi alta.",
+      "invalid-date": "Päivä tai kellonaika ei ole enää vapaana. Valitse toinen.",
       "invalid-guests": "Tarkista osallistujamäärä tälle aktiviteetille."
     },
     "activity": {
-      "title": "Mikä aktiviteetti?",
-      "choose": "Valitse"
+      "title": "Mikä aktiviteetti?"
     },
     "date": {
       "title": "Valitse päivä",
@@ -325,7 +253,7 @@
       "next": "Seuraava kuukausi",
       "available": "Vapaana",
       "unavailable": "Ei saatavilla",
-      "none": "Tässä kuussa ei vapaita päiviä — kokeile seuraavaa.",
+      "none": "Tässä kuussa ei ole vapaita päiviä. Kokeile seuraavaa.",
       "times": "Lähtöaika",
       "spots": "{n, plural, =0 {Täynnä} one {# paikka jäljellä} other {# paikkaa jäljellä}}",
       "pickDay": "Valitse päivä nähdäksesi lähtöajat."
@@ -382,19 +310,18 @@
       "total": "Yhteensä",
       "policy": "Maksuton peruutus 48 tuntiin asti ennen lähtöä.",
       "confirm": "Vahvista varaus",
-      "demo": "Demo — maksua ei veloiteta.",
-      "edit": "Muokkaa"
+      "demo": "Tämä on demo. Mitään ei varata eikä maksua veloiteta."
     },
     "confirmed": {
-      "eyebrow": "Varaus vahvistettu",
       "title": "Nähdään ulkona.",
-      "script": "Kiitos!",
       "ref": "Varausnumero",
       "ics": "Lisää kalenteriin",
       "home": "Etusivulle",
       "sent": "Vahvistus lähetettäisiin osoitteeseen {email}.",
       "missing": "Emme pystyneet lukemaan tätä varausta.",
-      "start": "Aloita uusi varaus"
+      "start": "Aloita uusi varaus",
+      "pageTitle": "Varaus vahvistettu",
+      "lead": "Kiitos. Nuku hyvin, syö aamupala ja jätä loput meille."
     }
   },
   "about": {
@@ -402,15 +329,13 @@
       "title": "Meistä",
       "description": "Pieni joukko paikallisia oppaita Tornionjokilaaksosta, osa Santa Claus Station -perhettä."
     },
-    "eyebrow": "Meistä",
-    "title": "Paikallisia, ei matkatehdas.",
-    "script": "ensilumesta asti",
+    "title": "Asumme täällä. Tule katsomaan.",
     "story": [
       "Portimo Wild sai alkunsa Aavasaksan Santa Claus Stationilta. Vieraamme kysyivät vuosia samaa: millaista täällä on, kun porosafareita ja jouluvaloja ei ole?",
-      "Niinpä aloimme viedä heitä ulos — lumikengillä tammikuussa, meloen heinäkuussa, hilloja poimien elokuussa. Ensin muutama ystävä, sitten perheitä, sitten ihmisiä, jotka palasivat joka vuosi. Vuonna 2026 siitä tuli oma pieni yritys, ja koti on yhä sama vaara."
+      "Niinpä aloimme viedä heitä ulos: lumikengillä tammikuussa, meloen heinäkuussa, hilloja poimien elokuussa. Ensin muutama ystävä, sitten perheitä, sitten ihmisiä, jotka palasivat joka vuosi. Vuonna 2026 siitä tuli oma pieni yritys, ja koti on yhä sama vaara."
     ],
     "teamTitle": "Oppaasi",
-    "valuesTitle": "Mitä edustamme",
+    "valuesTitle": "Näin toimimme",
     "values": [
       {
         "k": "Pienet ryhmät",
@@ -430,15 +355,17 @@
       }
     ],
     "placeTitle": "Vaara, jota kutsumme kodiksi",
-    "placeText": "Aavasaksa on yksi Suomen kansallismaisemista: 242 metriä korkea vaara Euroopan leveimmän vapaan joen yllä, Ruotsi vastarannalla. Huippu on Unescon Struven ketjun mittauspiste, ja napapiiri on vain 15 km pohjoisempana."
+    "placeText": "Aavasaksa on yksi Suomen kansallismaisemista: 242-metrinen vaara yhden Euroopan viimeisistä suurista patoamattomista joista yllä. Huippu on osa Unescon Struven ketjua, ja napapiirille on 19 kilometriä.",
+    "lead": "Portimo Wild on kourallinen oppaita Tornionjokilaaksosta. Olisimme ulkona joka tapauksessa.",
+    "storyTitle": "Miten kaikki alkoi",
+    "cta": "Katso retket"
   },
   "gallery": {
     "meta": {
       "title": "Galleria",
       "description": "Talven ja kesän hetkiä Aavasaksalta ja Tornionjokilaaksosta."
     },
-    "eyebrow": "Galleria",
-    "title": "Kaksitoista kuukautta, yksi laakso.",
+    "title": "Kaksitoista kuukautta, yksi laakso",
     "filter": "Näytä",
     "all": "Kaikki",
     "close": "Sulje",
@@ -453,11 +380,10 @@
       "title": "Usein kysyttyä",
       "description": "Kaikki varaamisesta, vaatetuksesta, koirista, lapsista, saapumisesta ja Lapin säästä."
     },
-    "eyebrow": "Hyvä tietää",
-    "title": "Kysymyksiä ennen tuloa.",
+    "title": "Kysymyksiä ja vastauksia",
     "search": "Hae kysymyksistä",
     "placeholder": "Kokeile ”koira”, ”kylmä” tai ”peruutus”",
-    "none": "Hakuun ”{q}” ei löytynyt kysymyksiä. Kirjoita meille — vastaamme vuorokauden sisällä.",
+    "none": "Haulla ”{q}” ei löytynyt mitään. Kirjoita meille, vastaamme vuorokauden sisällä.",
     "groups": {
       "booking": "Varaus ja peruutus",
       "gear": "Vaatetus ja varusteet",
@@ -470,11 +396,10 @@
   "contact": {
     "meta": {
       "title": "Yhteystiedot",
-      "description": "Kirjoita, soita tai tule käymään — Aavasaksa, Ylitornio, Lappi."
+      "description": "Kirjoita, soita tai tule käymään. Aavasaksa, Ylitornio, Lappi."
     },
-    "eyebrow": "Yhteystiedot",
-    "title": "Sano hei.",
-    "lead": "Kysymykset, yksityisryhmät, erityistoiveet — vastaamme jokaiseen viestiin vuorokauden sisällä.",
+    "title": "Kirjoita, soita tai tule käymään",
+    "lead": "Kysymykset, omat ryhmät, erikoiset toiveet. Vastaamme jokaiseen viestiin vuorokauden sisällä.",
     "form": {
       "name": "Nimi",
       "email": "Sähköposti",
@@ -494,7 +419,7 @@
         "email": "Anna kelvollinen sähköpostiosoite.",
         "message": "Kirjoita vähintään muutama sana."
       },
-      "demo": "Demolomake — mitään ei lähetetä."
+      "demo": "Tämä on demolomake. Mitään ei lähetetä."
     },
     "details": "Tavoitat meidät",
     "phone": "Puhelin",
@@ -517,35 +442,53 @@
       },
       {
         "from": "Ei autoa?",
-        "how": "Haemme sinut — lisää yksityiskuljetus varauksen yhteydessä"
+        "how": "Haemme sinut. Lisää yksityiskuljetus varatessasi."
       }
     ],
     "map": {
       "title": "Kartta: Aavasaksa, Ylitornio",
       "show": "Näytä kartta",
-      "note": "Lataa Google Mapsin — Google voi asettaa evästeitä.",
+      "note": "Kartta tulee Googlelta, joka voi asettaa evästeitä.",
       "directions": "Reittiohjeet",
       "open": "Avaa Google Mapsissa"
-    }
+    },
+    "hoursLabel": "Avoinna"
   },
   "credits": {
     "meta": {
       "title": "Kuvalähteet"
     },
-    "eyebrow": "Lähteet",
     "title": "Kuvalähteet",
-    "lead": "Kaikki kuvat ovat Unsplashista ja käytössä Unsplash-lisenssillä. Kiitos kuvaajille."
+    "lead": "Kaikki kuvat ovat Unsplashista ja niitä käytetään sen lisenssillä. Kiitos kuvaajille."
   },
   "notFound": {
-    "title": "Eksyit polulta.",
-    "text": "Tätä sivua ei ole — tai lumi peitti sen. Viedään sinut takaisin.",
+    "title": "Eksyit polulta",
+    "text": "Täällä ei ole sivua. Tai on, mutta se on lumen alla.",
     "home": "Takaisin alkuun",
     "activities": "Katso aktiviteetit"
   },
   "error": {
-    "title": "Polulla tapahtui jotain odottamatonta.",
-    "text": "Sivulla tapahtui virhe. Yritä uudelleen tai palaa alkuun.",
+    "title": "Jokin meni rikki",
+    "text": "Sivu ei latautunut kunnolla. Yritä uudelleen tai palaa etusivulle.",
     "retry": "Yritä uudelleen",
     "home": "Etusivulle"
+  },
+  "light": {
+    "now": "Aavasaksalla nyt",
+    "daylight": "Päivän pituus",
+    "dark": "Tarpeeksi pimeää revontulille",
+    "noDark": "Ei tänä yönä, liian valoisaa",
+    "allDay": "24 tuntia",
+    "sunUp": "Aurinko taivaalla",
+    "neverSets": "Ei laske",
+    "slider": "Vuoden päivä",
+    "hint": "Valitse päivä vetämällä kuvaajan yli.",
+    "table": "Päivän pituus Aavasaksalla kunkin kuun 21. päivänä",
+    "legend": {
+      "sun": "Aurinko taivaalla",
+      "blue": "Sininen hetki",
+      "dark": "Pimeää"
+    },
+    "daylightToday": "Päivän pituus tänään"
   }
 }

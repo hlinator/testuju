@@ -6,13 +6,14 @@ export async function WhatsAppButton() {
   const t = await getTranslations("footer");
   return (
     <a
+      data-chat
       href={`https://wa.me/${siteConfig.whatsapp.replace(/\D/g, "")}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t("whatsapp")}
-      className="fixed right-5 bottom-5 z-40 grid size-12 place-items-center rounded-full border border-gold/60 bg-bg/90 text-gold-soft transition-colors hover:bg-gold hover:text-night"
+      className="fixed right-4 bottom-4 z-40 grid size-12 place-items-center rounded-full bg-ink text-bg shadow-lg transition-transform hover:scale-105 md:right-6 md:bottom-6"
     >
-      <Chat size={22} />
+      <Chat size={24} strokeWidth={1.6} />
     </a>
   );
 }

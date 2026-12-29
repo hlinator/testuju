@@ -12,13 +12,9 @@ import type { Activity, Locale, PhotoId } from "@/content/types";
 import { FactsBar } from "@/components/activities/FactsBar";
 import { Itinerary } from "@/components/activities/Itinerary";
 import { BookingBox } from "@/components/activities/BookingBox";
-import { ActivityCard } from "@/components/home/ActivityCard";
-import { LocationPhoto, mapLinkClass, type LocationVariant } from "@/components/ui/LocationPhoto";
+import { ActivityTile } from "@/components/activities/ActivityTile";
+import { LocationPhoto, type LocationVariant } from "@/components/ui/LocationPhoto";
 import { coordsLabelFor, directionsUrlFor, mapsUrlFor } from "@/lib/maps";
-import { FramedImage } from "@/components/ui/FramedImage";
-import { Reveal } from "@/components/motion/Reveal";
-import { SplitText } from "@/components/motion/SplitText";
-import { iconMap } from "@/components/brand/icons";
 
 export const dynamicParams = false;
 
@@ -51,8 +47,6 @@ export default async function ActivityPage({ params }: PageProps<"/[locale]/acti
   if (!a) notFound();
   const t = await getTranslations("activities");
   const c = await getTranslations("contact.map");
-  const rail = await getTranslations("home.rail");
-  const Icon = iconMap[a.icon];
   const hero = photo(a.images[0]);
   const [img2, img3] = a.images.slice(1).map(photo);
   const related = activities.filter((x) => x.slug !== a.slug && x.seasons.some((s) => a.seasons.includes(s))).slice(0, 3);
@@ -72,102 +66,80 @@ export default async function ActivityPage({ params }: PageProps<"/[locale]/acti
   return (
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(ld)} />
-      <header className="mx-auto grid max-w-[1440px] items-end gap-12 px-5 pt-36 md:grid-cols-12 md:px-10 md:pt-44">
-        <Reveal className="md:col-span-6">
-          <p className="flex items-center gap-4 text-[0.7rem] font-medium tracking-[0.32em] text-gold uppercase">
-            <Icon size={28} draw className="text-snow" />
-            {a.seasons.map((s) => t(`seasons.${s}`)).join(" · ")}
-          </p>
-          <h1 className="font-display mt-6 text-[clamp(2.6rem,6vw,5.4rem)] leading-[1.02]">
-            <SplitText text={a.title[locale]} />
-          </h1>
-          <p className="mt-8 max-w-lg text-lg text-mist">{a.short[locale]}</p>
-        </Reveal>
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[4px] md:col-span-5 md:col-start-8">
+      <header className="wrap grid gap-x-10 gap-y-5 pt-28 md:pt-36 lg:grid-cols-12 lg:items-end">
+        <h1 className="title-lg lg:col-span-7">{a.title[locale]}</h1>
+        <p className="max-w-[46ch] text-lg text-muted lg:col-span-5 lg:pb-1.5">{a.short[locale]}</p>
+      </header>
+      <div className="wrap mt-8 md:mt-12">
+        <div className="relative aspect-[4/3] max-h-[76svh] w-full overflow-hidden rounded-sm md:aspect-[2/1]">
           <ViewTransition name={`activity-${a.slug}`} share="morph" default="none">
-            <Image src={hero.src} alt={hero.alt[locale]} fill priority sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+            <Image src={hero.src} alt={hero.alt[locale]} fill priority sizes="(min-width: 1360px) 1264px, 92vw" className="object-cover" />
           </ViewTransition>
         </div>
-      </header>
-
-      <div className="mx-auto max-w-[1440px] px-5 pt-20 md:px-10">
-        <FactsBar a={a} locale={locale} />
+        <div className="mt-8 border-b border-ink/20 pb-8">
+          <FactsBar a={a} locale={locale} />
+        </div>
       </div>
 
-      <div className="mx-auto grid max-w-[1440px] gap-16 px-5 py-24 md:px-10 lg:grid-cols-12 lg:py-32">
-        <div className="space-y-24 lg:col-span-7">
-          <Reveal className="space-y-6 text-lg leading-relaxed text-snow/90">
+      <div className="wrap grid gap-x-16 pt-12 pb-[clamp(4rem,8vw,7.5rem)] md:pt-16 lg:grid-cols-12">
+        <div className="space-y-16 lg:col-span-8 lg:space-y-20">
+          <div className="max-w-[62ch] space-y-5 text-lg">
             {a.long[locale].map((p, i) => (
-              <p key={i} className={i === 0 ? "font-display text-2xl leading-snug text-snow" : ""}>{p}</p>
+              <p key={i} className={i === 0 ? "text-2xl leading-snug" : ""}>{p}</p>
             ))}
-          </Reveal>
+          </div>
 
           <section>
-            <h2 className="font-display text-3xl">{t("itinerary")}</h2>
-            <div className="mt-10">
-              <Itinerary steps={a.itinerary[locale]} />
-            </div>
+            <h2 className="title-md">{t("itinerary")}</h2>
+            <div className="mt-6"><Itinerary steps={a.itinerary[locale]} /></div>
           </section>
 
-          <div className="grid gap-12 sm:grid-cols-2">
+          <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
             {(["includes", "bring"] as const).map((k) => (
-              <Reveal as="section" key={k}>
-                <h2 className="text-[0.7rem] font-medium tracking-[0.3em] text-gold uppercase">{t(k)}</h2>
-                <ul className="mt-6 space-y-3">
-                  {a[k][locale].map((x) => (
-                    <li key={x} className="flex gap-3 text-snow/90">
-                      <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-gold" />
-                      {x}
-                    </li>
-                  ))}
+              <section key={k}>
+                <h2 className="text-2xl">{t(k)}</h2>
+                <ul className="mt-4 border-b border-ink/20">
+                  {a[k][locale].map((x) => <li key={x} className="border-t border-ink/20 py-2.5">{x}</li>)}
                 </ul>
-              </Reveal>
+              </section>
             ))}
           </div>
 
           {img2 && (
-            <div className="grid grid-cols-5 gap-6">
-              <FramedImage photo={img2} locale={locale} className="col-span-3" aspect="aspect-[4/5]" sizes="30vw" />
-              {img3 && <FramedImage photo={img3} locale={locale} className="col-span-2 mt-24" aspect="aspect-[3/4]" sizes="20vw" />}
+            <div className={`grid gap-4 ${img3 ? "sm:grid-cols-2" : ""}`}>
+              {[img2, img3].filter((p) => !!p).map((p) => (
+                <div key={p.id} className="relative aspect-[4/3] overflow-hidden rounded-sm sm:aspect-[4/5]">
+                  <Image src={p.src} alt={p.alt[locale]} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" className="object-cover" />
+                </div>
+              ))}
             </div>
           )}
 
           <section data-meeting>
-            <h2 className="font-display text-3xl">{t("meeting")}</h2>
-            <Reveal className="mt-8 max-w-xl">
-              <LocationPhoto
-                locale={locale}
-                variants={meetingVariants(a)}
-                label={a.meetingPoint.name}
-                coords={coordsLabelFor(a.meetingPoint)}
-                aspect="aspect-[16/10]"
-                sizes="(min-width: 768px) 36rem, 100vw"
-              />
-              <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
-                <a href={directionsUrlFor(a.meetingPoint)} target="_blank" rel="noopener noreferrer" className={mapLinkClass}>
-                  {c("directions")} <span aria-hidden>↗</span>
-                </a>
-                <a href={mapsUrlFor(a.meetingPoint)} target="_blank" rel="noopener noreferrer" className={mapLinkClass}>
-                  {c("open")} <span aria-hidden>↗</span>
-                </a>
-              </div>
-            </Reveal>
+            <h2 className="title-md">{t("meeting")}</h2>
+            <LocationPhoto locale={locale} variants={meetingVariants(a)} aspect="aspect-[16/9]" sizes="(min-width: 1024px) 60vw, 92vw" className="mt-6" />
+            <p className="mt-5 text-xl font-semibold">{a.meetingPoint.name}</p>
+            <p className="mt-1 flex flex-wrap gap-x-6 gap-y-2">
+              <span className="text-muted tabular-nums">{coordsLabelFor(a.meetingPoint)}</span>
+              <a href={directionsUrlFor(a.meetingPoint)} target="_blank" rel="noopener noreferrer" className="link">{c("directions")}</a>
+              <a href={mapsUrlFor(a.meetingPoint)} target="_blank" rel="noopener noreferrer" className="link">{c("open")}</a>
+            </p>
           </section>
         </div>
-        <div className="lg:col-span-4 lg:col-start-9">
+        <div className="lg:col-span-4">
           <BookingBox a={a} locale={locale} />
         </div>
       </div>
 
-      <section className="mx-auto max-w-[1440px] px-5 pb-40 md:px-10">
-        <h2 className="font-display text-3xl">{t("related")}</h2>
-        <ul className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {related.map((r) => (
-            <li key={r.slug}>
-              <ActivityCard a={r} locale={locale} fromLabel={rail("from")} />
-            </li>
-          ))}
-        </ul>
+      <section className="bg-bg-2">
+        <div className="wrap section-y">
+          <h2 className="title-md">{t("related")}</h2>
+          <ul className="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((r) => (
+              <li key={r.slug} className="sm:last:hidden lg:last:block"><ActivityTile a={r} /></li>
+            ))}
+          </ul>
+        </div>
       </section>
     </main>
   );

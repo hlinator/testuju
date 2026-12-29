@@ -3,16 +3,13 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { pageMetadata } from "@/lib/seo";
 import type { Locale } from "@/content/types";
 import { Hero } from "@/components/hero/Hero";
-import { Intro } from "@/components/home/Intro";
-import { Seasons } from "@/components/home/Seasons";
-import { ActivityRail } from "@/components/home/ActivityRail";
-import { Interlude } from "@/components/home/Interlude";
-import { WhyUs } from "@/components/home/WhyUs";
-import { PlaceMap } from "@/components/home/PlaceMap";
+import { SeasonActivities } from "@/components/home/SeasonActivities";
+import { LightSection } from "@/components/home/LightSection";
+import { Company } from "@/components/home/Company";
+import { Place } from "@/components/home/Place";
 import { Reviews } from "@/components/home/Reviews";
 import { FaqTeaser } from "@/components/home/FaqTeaser";
 import { FinalCta } from "@/components/home/FinalCta";
-import { TrailLine } from "@/components/motion/TrailLine";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -26,20 +23,12 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
   return (
     <main>
       <Hero />
-      <div className="relative isolate">
-        <TrailLine />
-        <Intro />
-        <Seasons />
-        <ActivityRail />
-      </div>
-      <Interlude />
-      <div className="relative isolate">
-        <TrailLine />
-        <WhyUs />
-        <PlaceMap />
-        <Reviews />
-        <FaqTeaser />
-      </div>
+      <SeasonActivities />
+      <LightSection />
+      <Company />
+      <Place />
+      <Reviews />
+      <FaqTeaser />
       <FinalCta />
     </main>
   );

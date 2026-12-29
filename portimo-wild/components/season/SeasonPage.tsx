@@ -4,87 +4,76 @@ import { activities } from "@/content/activities";
 import { faq } from "@/content/faq";
 import { photo } from "@/content/photos";
 import type { Locale, SeasonKey } from "@/content/types";
-import { ActivityRow } from "@/components/activities/ActivityRow";
+import { ActivityTile } from "@/components/activities/ActivityTile";
 import { Accordion } from "@/components/ui/Accordion";
-import { Reveal } from "@/components/motion/Reveal";
-import { SplitText } from "@/components/motion/SplitText";
-import { Particles } from "@/components/motion/Particles";
-import { Parallax } from "@/components/motion/Parallax";
-import { Snowflake, Sun } from "@/components/brand/icons";
+import { Button } from "@/components/ui/Button";
+import { RememberSeason } from "./RememberSeason";
 
 const SEASON_FAQ: Record<SeasonKey, string[]> = {
   winter: ["clothing-winter", "aurora-when", "cold", "kids-cold"],
   summer: ["clothing-summer", "mosquitoes", "midnight-sun", "dogs-which"],
 };
 
-/** Shared layout for /winter and /summer: forces its season's palette locally. */
+/** Two double-width tiles turn seven trips into three full rows. */
+const WIDE = ["northern-lights-hunt", "sauna-ice-hole", "midnight-sun-hike", "lakeside-sauna-evening"];
+
+/** Shared layout for /winter and /summer. data-season-scope gives the page its season's light (globals.css). */
 export async function SeasonPage({ season, locale }: { season: SeasonKey; locale: Locale }) {
   const t = await getTranslations(`season.page.${season}`);
   const ts = await getTranslations("season");
-  const raw = (await getTranslations()).raw(`season.page.${season}`) as { facts: { k: string; v: string }[]; bring: string[] };
+  const facts = t.raw("facts") as { k: string; v: string }[];
+  const bring = t.raw("bring") as string[];
   const list = activities.filter((a) => a.seasons.includes(season));
-  const rows = await Promise.all(list.map((a, i) => ActivityRow({ a, locale, index: i })));
   const hero = photo(`season-${season}`);
-  const Icon = season === "winter" ? Snowflake : Sun;
   const qs = SEASON_FAQ[season].map((id) => faq.find((f) => f.id === id)).filter((f) => !!f).map((f) => ({ id: f.id, q: f.q[locale], a: f.a[locale] }));
 
   return (
     <main data-season-scope={season}>
-      <section data-fullbleed className="relative isolate flex min-h-[88svh] items-end overflow-hidden">
-        <Parallax className="absolute -inset-y-[10%] inset-x-0 -z-20">
-          <Image src={hero.src} alt={hero.alt[locale]} fill priority sizes="100vw" className="object-cover" />
-        </Parallax>
-        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,20,28,.55)_0%,rgba(10,20,28,.1)_35%,var(--bg)_100%)]" />
-        <Particles density={season === "winter" ? 60 : 30} className="-z-10" />
-        <Reveal className="mx-auto w-full max-w-[1440px] px-5 pb-20 md:px-10">
-          <p className="flex items-center gap-4 text-[0.7rem] font-medium tracking-[0.32em] text-gold uppercase">
-            <Icon size={26} draw className="text-snow" />
-            {t("eyebrow")}
-          </p>
-          <h1 className="font-display mt-6 text-[clamp(3.4rem,10vw,9rem)] leading-[0.95]">
-            <SplitText text={t("title")} />
-            <span className="font-script text-gold-soft block pl-[0.4em] text-[0.45em] leading-[1.2]">{t("script")}</span>
-          </h1>
-        </Reveal>
+      <RememberSeason season={season} />
+      <section data-fullbleed className="on-photo relative isolate flex min-h-[80svh] items-end overflow-hidden bg-[#12243a]">
+        <Image src={hero.src} alt={hero.alt[locale]} fill priority sizes="100vw" className="-z-20 object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,22,38,.6)_0%,rgba(10,22,38,.1)_30%),linear-gradient(0deg,rgba(10,22,38,.82)_0%,rgba(10,22,38,.35)_45%,rgba(10,22,38,0)_75%)]" />
+        <div className="wrap pt-32 pb-12 md:pb-16">
+          <h1 className="title-xl">{t("title")}</h1>
+          <p className="mt-5 text-lg md:text-xl">{t("months")}</p>
+        </div>
       </section>
 
-      <section className="mx-auto grid max-w-[1440px] gap-16 px-5 py-32 md:grid-cols-12 md:px-10 md:py-44">
-        <Reveal as="p" className="font-display text-[clamp(1.5rem,2.6vw,2.3rem)] leading-snug md:col-span-7">{t("lead")}</Reveal>
-        <dl className="grid grid-cols-2 gap-x-8 gap-y-10 md:col-span-4 md:col-start-9">
-          {raw.facts.map((f, i) => (
-            <Reveal key={f.k} delay={i * 100}>
-              <dt className="font-display text-3xl text-gold-soft">{f.k}</dt>
-              <dd className="mt-2 text-sm text-mist">{f.v}</dd>
-            </Reveal>
+      <section className="wrap section-y grid gap-x-16 gap-y-12 lg:grid-cols-12">
+        <p className="max-w-[40ch] text-2xl leading-snug lg:col-span-7 lg:text-[1.75rem]">{t("lead")}</p>
+        <dl className="border-b border-ink/20 lg:col-span-5">
+          {facts.map((f) => (
+            <div key={f.v} className="flex items-baseline justify-between gap-6 border-t border-ink/20 py-3">
+              <dt className="text-muted">{f.v}</dt>
+              <dd className="text-right text-xl font-semibold tabular-nums">{f.k}</dd>
+            </div>
           ))}
         </dl>
       </section>
 
-      <section className="mx-auto max-w-[1440px] px-5 pb-36 md:px-10">
-        <h2 className="text-[0.7rem] font-medium tracking-[0.32em] text-gold uppercase">{ts("activities")}</h2>
-        <ul className="mt-16 space-y-24 md:space-y-36">
-          {rows.map((node, i) => (
-            <li key={list[i].slug} data-activity-row>{node}</li>
+      <section className="wrap pb-[clamp(4rem,8vw,7.5rem)]">
+        <h2 className="title-md">{t("activities")}</h2>
+        <ul className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-10 lg:grid-flow-dense lg:grid-cols-3">
+          {list.map((a) => (
+            <li key={a.slug} data-activity-row className={WIDE.includes(a.slug) ? "lg:col-span-2" : undefined}>
+              <ActivityTile a={a} detail frame="aspect-[3/2] lg:aspect-auto lg:h-[16.5rem]" sizes={WIDE.includes(a.slug) ? "(min-width: 1360px) 840px, (min-width: 1024px) 62vw, (min-width: 640px) 46vw, 92vw" : undefined} />
+            </li>
           ))}
         </ul>
       </section>
 
-      <section className="mx-auto grid max-w-[1440px] gap-16 px-5 pb-40 md:grid-cols-12 md:px-10">
-        <div className="md:col-span-4">
-          <h2 className="font-display text-3xl">{ts("bringTitle")}</h2>
-          <ul className="mt-8 space-y-3">
-            {raw.bring.map((b) => (
-              <li key={b} className="flex gap-3 text-snow/90">
-                <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-gold" />
-                {b}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="md:col-span-7 md:col-start-6">
-          <h2 className="font-display text-3xl">{ts("faqTitle")}</h2>
-          <div className="mt-8">
-            <Accordion items={qs} />
+      <section className="bg-bg-2">
+        <div className="wrap section-y grid gap-x-16 gap-y-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <h2 className="title-md">{ts("bringTitle")}</h2>
+            <ul className="mt-6 border-b border-ink/20">
+              {bring.map((b) => <li key={b} className="border-t border-ink/20 py-3">{b}</li>)}
+            </ul>
+          </div>
+          <div className="lg:col-span-7">
+            <h2 className="title-md">{ts("faqTitle")}</h2>
+            <div className="mt-6"><Accordion items={qs} /></div>
+            <div className="mt-10"><Button href="/book" variant="primary">{t("book")}</Button></div>
           </div>
         </div>
       </section>

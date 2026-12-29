@@ -8,14 +8,14 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
   const t = useTranslations("error");
   useEffect(() => console.error(error), [error]);
   return (
-    <main className="mx-auto flex min-h-[80svh] max-w-[1440px] flex-col justify-center px-5 pt-32 pb-24 md:px-10">
-      <h1 className="font-display max-w-3xl text-[clamp(2.4rem,5vw,4.6rem)] leading-[1.05]">{t("title")}</h1>
-      <p className="mt-6 max-w-md text-lg text-mist">{t("text")}</p>
-      <div className="mt-10 flex flex-wrap items-center gap-6">
-        <button type="button" onClick={reset} className="border border-gold px-6 py-3 text-[0.72rem] font-medium tracking-[0.24em] text-gold-soft uppercase hover:bg-gold hover:text-night">
+    <main className="wrap flex min-h-[85svh] flex-col justify-center pt-32 pb-24">
+      <h1 className="title-lg max-w-[16ch]">{t("title")}</h1>
+      <p className="mt-6 max-w-md text-lg text-muted">{t("text")}</p>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <button type="button" onClick={reset} className="btn btn-primary">
           {t("retry")}
         </button>
-        <Button href="/" variant="ghost">{t("home")}</Button>
+        <Button href="/">{t("home")}</Button>
       </div>
     </main>
   );

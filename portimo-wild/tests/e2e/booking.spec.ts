@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 
 test("full booking flow from an activity page", async ({ page }) => {
   await page.goto("/en/activities/snowshoe-forest-trail");
-  await page.getByRole("link", { name: "Book this activity" }).click();
+  await page.getByRole("link", { name: "Book this trip" }).click();
   await expect(page).toHaveURL(/\/en\/book\?activity=snowshoe-forest-trail/);
   await expect(page.getByRole("heading", { name: "Pick a day" })).toBeVisible();
 
@@ -55,7 +55,7 @@ test("full booking flow from an activity page", async ({ page }) => {
 
 test("unknown activity shows the error on step 1", async ({ page }) => {
   await page.goto("/en/book?activity=nope");
-  await expect(page.locator("[data-booking-error]")).toContainText("couldn’t find that activity");
+  await expect(page.locator("[data-booking-error]")).toContainText("couldn’t find that trip");
   await expect(page.getByRole("heading", { name: "Which activity?" })).toBeVisible();
 });
 

@@ -2,18 +2,16 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { filterActivities, filterToQuery, parseFilter, type ActivityFilter, type FilterableActivity } from "@/lib/filters";
 
-type Item = FilterableActivity & { slug: string; node: ReactNode };
+type Item = FilterableActivity & { slug: string; node: ReactNode; wide?: boolean };
 
 export function FilteredList({ items, showFilters = true }: { items: Item[]; showFilters?: boolean }) {
   const t = useTranslations("activities.filters");
   const tl = useTranslations("activities.difficulty");
   const sp = useSearchParams();
   const pathname = usePathname();
-  const reduce = useReducedMotion();
   const fromUrl = useMemo(() => parseFilter(new URLSearchParams(sp.toString())), [sp]);
   // Local state updates instantly; the URL follows (and back/forward re-syncs it).
   const [f, setF] = useState(fromUrl);
@@ -31,70 +29,56 @@ export function FilteredList({ items, showFilters = true }: { items: Item[]; sho
     window.history.replaceState(null, "", q ? `${pathname}?${q}` : pathname);
   };
 
+  const reset = () => {
+    setF({ season: "all" });
+    window.history.replaceState(null, "", pathname);
+  };
+  const select = "field w-auto! min-w-0 py-2! pr-2 min-h-11!";
+
   return (
     <div>
       {showFilters && (
-        <form aria-label={t("label")} onSubmit={(e) => e.preventDefault()} className="sticky top-20 z-30 -mx-5 flex flex-wrap items-center gap-x-8 gap-y-4 border-y border-snow/10 bg-bg/95 px-5 py-5 md:-mx-10 md:px-10">
-          <fieldset className="flex items-center gap-1">
+        <form aria-label={t("label")} onSubmit={(e) => e.preventDefault()} className="flex flex-wrap items-center gap-2 border-y border-ink/20 py-4 sm:gap-3">
+          <fieldset className="flex w-full min-w-0 flex-wrap gap-2 sm:w-auto">
             <legend className="sr-only">{t("season")}</legend>
             {(["all", "winter", "summer"] as const).map((s) => (
-              <label key={s} className={`cursor-pointer rounded-full px-4 py-2 text-[0.7rem] font-semibold tracking-[0.2em] uppercase transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-gold ${f.season === s ? "bg-snow/10 text-gold-soft" : "text-snow/70 hover:text-snow"}`}>
+              <label key={s} className="chip flex-auto justify-center px-3 sm:px-4 sm:flex-none">
                 <input type="radio" name="season" className="sr-only" checked={f.season === s} onChange={() => set({ season: s })} />
                 {t(s)}
               </label>
             ))}
           </fieldset>
-          <label className="flex items-center gap-3 text-sm">
-            <span className="text-mist">{t("duration")}</span>
-            <select value={f.maxDuration ?? ""} onChange={(e) => set({ maxDuration: e.target.value ? Number(e.target.value) : undefined })} className="border-b border-snow/20 bg-transparent py-1 pr-6 text-snow">
-              <option value="" className="bg-bg">{t("any")}</option>
-              {[120, 150, 180].map((m) => (
-                <option key={m} value={m} className="bg-bg">{t("upTo", { h: m / 60 })}</option>
-              ))}
-            </select>
-          </label>
-          <label className="flex items-center gap-3 text-sm">
-            <span className="text-mist">{t("level")}</span>
-            <select value={f.difficulty ?? ""} onChange={(e) => set({ difficulty: (e.target.value || undefined) as ActivityFilter["difficulty"] })} className="border-b border-snow/20 bg-transparent py-1 pr-6 text-snow">
-              <option value="" className="bg-bg">{t("anyLevel")}</option>
-              {(["easy", "moderate"] as const).map((d) => (
-                <option key={d} value={d} className="bg-bg">{tl(d)}</option>
-              ))}
-            </select>
-          </label>
+          <select aria-label={t("duration")} value={f.maxDuration ?? ""} onChange={(e) => set({ maxDuration: e.target.value ? Number(e.target.value) : undefined })} className={`${select} basis-[calc(50%-0.25rem)] sm:basis-auto`}>
+            <option value="">{t("any")}</option>
+            {[120, 150, 180].map((m) => (
+              <option key={m} value={m}>{t("upTo", { h: m / 60 })}</option>
+            ))}
+          </select>
+          <select aria-label={t("level")} value={f.difficulty ?? ""} onChange={(e) => set({ difficulty: (e.target.value || undefined) as ActivityFilter["difficulty"] })} className={`${select} basis-[calc(50%-0.25rem)] sm:basis-auto`}>
+            <option value="">{t("anyLevel")}</option>
+            {(["easy", "moderate"] as const).map((d) => (
+              <option key={d} value={d}>{tl(d)}</option>
+            ))}
+          </select>
           {(["dog", "family"] as const).map((k) => {
             const key = k === "dog" ? "dogFriendly" : "familyFriendly";
             return (
-              <label key={k} className="flex cursor-pointer items-center gap-3 text-sm">
-                <input type="checkbox" checked={!!f[key]} onChange={(e) => set({ [key]: e.target.checked || undefined })} className="size-4 accent-[var(--gold)]" />
+              <label key={k} className="chip flex-auto justify-center sm:flex-none">
+                <input type="checkbox" checked={!!f[key]} onChange={(e) => set({ [key]: e.target.checked || undefined })} className="sr-only" />
                 {t(k)}
               </label>
             );
           })}
-          <p aria-live="polite" className="ml-auto text-xs tracking-[0.18em] text-mist uppercase">{t("count", { n: shown.length })}</p>
+          <p aria-live="polite" className="w-full text-muted xl:ml-auto xl:w-auto">{t("count", { n: shown.length })}</p>
         </form>
       )}
-      <ul className="mt-16 space-y-24 md:space-y-36">
-        <AnimatePresence initial={false} mode="popLayout">
-          {shown.map((it) => (
-            <motion.li
-              key={it.slug}
-              data-activity-row
-              layout={!reduce}
-              initial={reduce ? false : { opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.98, transition: { duration: 0.25 } }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            >
-              {it.node}
-            </motion.li>
-          ))}
-        </AnimatePresence>
+      <ul className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-flow-dense lg:grid-cols-3">
+        {shown.map((it) => (
+          <li key={it.slug} data-activity-row className={it.wide ? "lg:col-span-2" : undefined}>{it.node}</li>
+        ))}
       </ul>
       {shown.length === 0 && (
-        <p className="py-24 text-center">
-          <button type="button" onClick={() => (setF({ season: "all" }), window.history.replaceState(null, "", pathname))} className="border-b border-gold text-gold-soft">{t("reset")}</button>
-        </p>
+        <p className="py-10"><button type="button" onClick={reset} className="btn btn-secondary">{t("reset")}</button></p>
       )}
     </div>
   );

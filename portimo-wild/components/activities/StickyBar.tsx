@@ -26,7 +26,8 @@ export function StickyBar({ children }: { children: ReactNode }) {
   return (
     <div
       data-sticky-book
-      className={`fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 border-t border-snow/10 bg-bg/95 px-5 py-4 pr-20 transition-transform duration-500 ease-[var(--ease-out)] lg:hidden ${on ? "" : "translate-y-full"}`}
+      inert={!on}
+      className={`fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 bg-bg-2 px-5 py-3 pr-20 transition-transform duration-300 ease-[var(--ease-out)] lg:hidden ${on ? "" : "translate-y-full"}`}
     >
       {children}
     </div>

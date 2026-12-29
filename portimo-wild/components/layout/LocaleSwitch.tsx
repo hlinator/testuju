@@ -8,7 +8,7 @@ import { Globe } from "@/components/brand/icons";
 
 const LABELS: Record<Locale, string> = { en: "English", fi: "Suomi", de: "Deutsch" };
 
-export function LocaleSwitch({ className = "" }: { className?: string }) {
+export function LocaleSwitch({ className = "", up = false }: { className?: string; up?: boolean }) {
   const t = useTranslations("nav");
   const locale = useLocale() as Locale;
   const pathname = usePathname();
@@ -43,13 +43,13 @@ export function LocaleSwitch({ className = "" }: { className?: string }) {
         aria-expanded={open}
         aria-label={`${t("language")}: ${LABELS[locale]}`}
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-1.5 text-[0.72rem] font-medium tracking-[0.2em] text-snow/85 uppercase hover:text-snow"
+        className="flex min-h-11 items-center gap-1.5 hover:underline hover:underline-offset-4"
       >
-        <Globe size={16} />
-        {locale}
+        <Globe size={20} strokeWidth={1.6} />
+        {locale.toUpperCase()}
       </button>
       {open && (
-        <ul role="menu" className="absolute top-full right-0 mt-3 min-w-36 border border-snow/10 bg-bg-2 py-2 shadow-2xl">
+        <ul role="menu" className={`absolute right-0 min-w-40 rounded-sm border border-ink/20 bg-bg py-2 shadow-xl ${up ? "bottom-full mb-2" : "top-full mt-2"}`}>
           {routing.locales.map((l) => (
             <li key={l} role="none">
               <button
@@ -58,7 +58,7 @@ export function LocaleSwitch({ className = "" }: { className?: string }) {
                 lang={l}
                 onClick={() => go(l)}
                 aria-current={l === locale ? "true" : undefined}
-                className={`block w-full px-4 py-2 text-left text-sm hover:bg-snow/5 ${l === locale ? "text-gold-soft" : "text-snow/85"}`}
+                className={`block w-full px-4 py-2.5 text-left hover:bg-ink/10 ${l === locale ? "font-semibold" : ""}`}
               >
                 {LABELS[l]}
               </button>

@@ -43,24 +43,24 @@ export function Lightbox({ photos, index, locale, onIndex, onClose }: { photos: 
         if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
       }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="m-0 h-dvh max-h-none w-screen max-w-none bg-night/95 p-0 text-snow backdrop:bg-transparent"
+      className="on-photo m-0 h-dvh max-h-none w-screen max-w-none bg-[#0a1626] p-0 backdrop:bg-transparent"
     >
       <div className="grid h-full grid-rows-[auto_1fr_auto] gap-4 p-5 md:p-8">
-        <div className="flex items-center justify-between text-xs tracking-[0.2em] text-mist uppercase">
+        <div className="flex items-center justify-between">
           <span aria-live="polite">{t("counter", { i: index + 1, n })}</span>
-          <button type="button" onClick={onClose} className="rounded-full border border-snow/20 px-4 py-2 transition-colors hover:border-gold" autoFocus>
-            {t("close")} ✕
+          <button type="button" onClick={onClose} className="btn btn-secondary" autoFocus>
+            {t("close")}
           </button>
         </div>
         <div className="relative min-h-0" onClick={(e) => e.target === e.currentTarget && onClose()}>
           <Image key={p.id} data-lightbox-img src={p.src} alt={p.alt[locale]} fill sizes="100vw" className="object-contain" style={{ viewTransitionName: undefined }} />
         </div>
         <div className="flex items-center justify-between gap-4">
-          <button type="button" onClick={() => go(-1)} aria-label={t("prev")} className="grid size-12 place-items-center rounded-full border border-snow/20 transition-colors hover:border-gold">
+          <button type="button" onClick={() => go(-1)} aria-label={t("prev")} className="grid size-12 place-items-center rounded-sm border-[1.5px] border-ink/50 hover:border-ink">
             <Arrow size={18} className="rotate-180" />
           </button>
-          <a href={p.credit.url} target="_blank" rel="noopener noreferrer" className="text-xs text-mist hover:text-snow">{t("credit", { name: p.credit.name })}</a>
-          <button type="button" onClick={() => go(1)} aria-label={t("next")} className="grid size-12 place-items-center rounded-full border border-snow/20 transition-colors hover:border-gold">
+          <a href={p.credit.url} target="_blank" rel="noopener noreferrer" className="text-sm hover:underline">{t("credit", { name: p.credit.name })}</a>
+          <button type="button" onClick={() => go(1)} aria-label={t("next")} className="grid size-12 place-items-center rounded-sm border-[1.5px] border-ink/50 hover:border-ink">
             <Arrow size={18} />
           </button>
         </div>

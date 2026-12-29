@@ -55,27 +55,27 @@ export function Gallery({ items, locale }: { items: Item[]; locale: Locale }) {
 
   return (
     <div>
-      <fieldset className="flex items-center gap-1">
+      <fieldset className="flex flex-wrap gap-2">
         <legend className="sr-only">{t("filter")}</legend>
         {(["all", "winter", "summer"] as const).map((s) => (
-          <label key={s} className={`cursor-pointer rounded-full px-4 py-2 text-[0.7rem] font-semibold tracking-[0.2em] uppercase transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-gold ${season === s ? "bg-snow/10 text-gold-soft" : "text-snow/70 hover:text-snow"}`}>
+          <label key={s} className="chip">
             <input type="radio" name="gallery-season" className="sr-only" checked={season === s} onChange={() => setSeason(s)} />
             {s === "all" ? t("all") : s === "winter" ? <SeasonLabel s="winter" /> : <SeasonLabel s="summer" />}
           </label>
         ))}
       </fieldset>
-      <ul className="mt-12 columns-1 gap-6 sm:columns-2 lg:columns-3 [&>li]:mb-6">
+      <ul className="mt-8 columns-2 gap-3 sm:gap-4 lg:columns-3 [&>li]:mb-3 sm:[&>li]:mb-4">
         {shown.map((it, i) => (
           <li key={it.photo.id} data-gallery-item className="break-inside-avoid">
-            <button type="button" onClick={(e) => show(i, e.currentTarget)} aria-label={`${t("open")}: ${it.photo.alt[locale]}`} className="group relative block w-full overflow-hidden rounded-[4px]">
+            <button type="button" onClick={(e) => show(i, e.currentTarget)} aria-label={`${t("open")}: ${it.photo.alt[locale]}`} className="group relative block w-full overflow-hidden rounded-sm">
               <Image
                 src={it.photo.src}
                 alt=""
                 width={800}
                 height={i % 3 === 0 ? 1000 : i % 3 === 1 ? 600 : 800}
-                sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 100vw"
-                className="h-auto w-full object-cover transition-[transform,filter] duration-[1.2s] ease-[var(--ease-out)] group-hover:scale-[1.03] group-hover:brightness-110"
-                style={{ aspectRatio: i % 3 === 0 ? "4/5" : i % 3 === 1 ? "4/3" : "1/1" }}
+                sizes="(min-width:1024px) 30vw, (min-width:640px) 46vw, 46vw"
+                className="h-auto w-full object-cover"
+                style={{ aspectRatio: i % 3 === 0 ? "4/5" : i % 3 === 1 ? "4/3" : "1/1", objectPosition: it.photo.id === "sauna-2" ? "50% 0%" : undefined }}
               />
             </button>
           </li>

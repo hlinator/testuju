@@ -1,13 +1,13 @@
 import { test, expect } from "@playwright/test";
 
-const NAV = ["Winter", "Summer", "Activities", "About", "Gallery", "Contact"];
+const NAV = ["Activities", "About", "Gallery", "FAQ", "Contact"];
 
 test("desktop header has primary nav and booking CTA", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/en");
   const nav = page.getByRole("navigation", { name: "Main" });
   for (const n of NAV) await expect(nav.getByRole("link", { name: n, exact: true })).toBeVisible();
-  await expect(page.getByRole("banner").getByRole("link", { name: /Book your adventure/ })).toHaveAttribute("href", "/en/book");
+  await expect(page.getByRole("banner").getByRole("link", { name: /Book a trip/ })).toHaveAttribute("href", "/en/book");
 });
 
 test("mobile menu opens, closes on Escape and restores focus", async ({ page }) => {
